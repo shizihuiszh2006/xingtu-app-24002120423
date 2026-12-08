@@ -8,6 +8,16 @@
 | --- | --- | --- |
 | 2026-12-06 11:00 | 这是LLM的指导书，我选择知识库管理（RAG）：基于本地文件（如 PDF、TXT）的上传与解析，构建专属自动客服或问答系统，其中必须包含知识库文件上传模块。我想接入七牛云的api（key 见 backend/.env），我希望ai问答是以一个小悬浮圆形的形式出现，我可以在特定的页面上随时移动。它的名字叫hh | GLM-5.3-Flash（Trae CodeBuddy） |
 | 2026-12-06 11:10 | 数据层用 MySQL 8.0（符合指导书要求）；hh 悬浮球放在首页 index.html + 模板 templates.html + 详情 detail.html 三个页面，另建知识库管理页 knowledge.html；MySQL 密码 20060205 | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 10:20 | 启动后端给我一个地址 | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 11:05 | 你看一下这份《高级网页设计 I 三级项目实验指导书》，对照我现在的项目，告诉我有哪些东西没做 | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 11:20 | 我接下来想一项一项补做缺漏项，应该怎么跟你描述 | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 11:30 | 做第1项：把主数据接入真实接口（建 templates/users 等表 + 列表/详情/搜索接口，前端 data.js 改 fetch） | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 13:40 | 做第2项：登录注册（register.html + 登录接口 + token 登录态保持 + 密码加密） | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 14:30 | 做第3项：后台管理接真后端（3 个实体 CRUD + 搜索分页 + 未登录 401 拦截） | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 14:45 | 做第4项：仪表盘（ECharts + 统计接口真实数据） | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 15:00 | 做第5项：agents.md 和文档改名（含表名改 shi_ 前缀） | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 15:10 | 做第6项：Git 初始化和提交 | GLM-5.3-Flash（Trae CodeBuddy） |
+| 2026-12-08 15:20 | 做第7项：提示词补录到 10 条以上 | GLM-5.3-Flash（Trae CodeBuddy） |
 
 ## 系统提示词（system prompt）初稿
 
