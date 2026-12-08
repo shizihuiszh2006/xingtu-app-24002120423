@@ -1,0 +1,166 @@
+/* shi_kb.css ------ 知识库管理页样式（沿用主题变量） */
+:root {
+  --kb-orange: #ff6b35;
+  --kb-orange-deep: #f5520c;
+  --kb-orange-soft: #fff1ea;
+  --kb-line: #e8eaef;
+  --kb-text: #22242a;
+  --kb-text2: #5b6068;
+  --kb-text3: #9aa0aa;
+  --kb-bg: #f5f6f8;
+}
+
+#kb_head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  background: linear-gradient(135deg, var(--kb-orange), var(--kb-orange-deep));
+  color: #fff;
+}
+.kb_back {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+}
+.kb_back svg { width: 18px; height: 18px; }
+.kb_title h1 { font-size: 17px; margin: 0 0 3px; }
+.kb_title p { font-size: 11px; margin: 0; opacity: .85; }
+
+#kb_upload_card {
+  margin: 14px 14px 0;
+  background: #fff;
+  border: 1px solid var(--kb-line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 18px rgba(28, 29, 33, .07);
+}
+#kb_drop {
+  border: 1.6px dashed rgba(245, 82, 12, .45);
+  border-radius: 12px;
+  background: var(--kb-orange-soft);
+  padding: 26px 14px;
+  text-align: center;
+  color: var(--kb-orange-deep);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+  outline: none;
+}
+#kb_drop:hover, #kb_drop:focus { background: #ffe4d6; transform: translateY(-1px); }
+#kb_drop svg { width: 34px; height: 34px; margin-bottom: 8px; }
+.kb_drop_t { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+.kb_drop_s { font-size: 11px; color: var(--kb-text3); margin: 0; }
+#kb_drop.kb_drag_over { background: #ffe0cd; border-color: var(--kb-orange-deep); }
+
+#kb_progress { margin-top: 12px; }
+.kb_prog_bar {
+  height: 6px;
+  border-radius: 6px;
+  background: #f0f1f4;
+  overflow: hidden;
+}
+#kb_prog_fill {
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--kb-orange), var(--kb-orange-deep));
+  transition: width .25s ease;
+}
+#kb_prog_text { font-size: 11px; color: var(--kb-text2); display: block; margin-top: 6px; }
+
+#kb_list_card {
+  margin: 14px;
+  background: #fff;
+  border: 1px solid var(--kb-line);
+  border-radius: 14px;
+  padding: 14px 14px 6px;
+  box-shadow: 0 4px 18px rgba(28, 29, 33, .07);
+}
+.kb_list_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.kb_list_head h2 { font-size: 14px; margin: 0; color: var(--kb-text); }
+#kb_refresh {
+  border: 1px solid var(--kb-line);
+  background: #fff;
+  color: var(--kb-text2);
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#kb_refresh:hover { color: var(--kb-orange-deep); border-color: rgba(245, 82, 12, .4); }
+
+#kb_list { list-style: none; margin: 0; padding: 0; }
+#kb_list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-top: 1px solid var(--kb-line);
+}
+#kb_list li:first-child { border-top: none; }
+.kb_doc_icon {
+  width: 34px; height: 40px;
+  border-radius: 6px;
+  background: var(--kb-orange-soft);
+  color: var(--kb-orange-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  flex: 0 0 auto;
+}
+.kb_doc_info { flex: 1; min-width: 0; }
+.kb_doc_name {
+  font-size: 13px;
+  color: var(--kb-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 0 3px;
+}
+.kb_doc_meta { font-size: 11px; color: var(--kb-text3); margin: 0; }
+.kb_badge {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  flex: 0 0 auto;
+}
+.kb_badge_ok { background: #e7f7ee; color: #16a34a; }
+.kb_badge_fail { background: #feecec; color: #dc2626; }
+.kb_del {
+  border: 1px solid #fecaca;
+  background: #fff;
+  color: #dc2626;
+  font-size: 11px;
+  border-radius: 8px;
+  padding: 4px 9px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.kb_del:hover { background: #feecec; }
+
+#kb_list_empty {
+  text-align: center;
+  color: var(--kb-text3);
+  font-size: 12px;
+  line-height: 1.9;
+  padding: 26px 10px 30px;
+}
+#kb_list_empty small { font-size: 11px; color: #b7bcc5; }
+
+#kb_foot {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--kb-text3);
+  padding: 4px 20px 26px;
+  line-height: 1.8;
+}
+#kb_foot a { color: var(--kb-orange-deep); text-decoration: none; font-weight: 600; }
+
+.kb_hidden { display: none; }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 知识库管理页（RAG 选题必做：文件上传/解析/删除）| 学号:24002120423 姓名:石子卉 -->
+<title>知识库管理 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+<link rel="stylesheet" href="css/shi_kb.css">
+</head>
+<body>
+<div id="shi_app">
+
+  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+
+  <!-- 页头 -->
+  <header id="kb_head">
+    <a href="index.html" class="kb_back" title="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="kb_title">
+      <h1>知识库管理</h1>
+      <p>上传文档 -> 自动解析切分 -> 向量化入库 -> 悬浮球 hh 问答引用</p>
+    </div>
+  </header>
+
+  <!-- 上传区 -->
+  <section id="kb_upload_card">
+    <div id="kb_drop" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      <p class="kb_drop_t">点击选择或拖拽文件到此处</p>
+      <p class="kb_drop_s">支持 .txt / .md / .pdf，单文件不超过 5MB</p>
+      <input type="file" id="kb_file" accept=".txt,.md,.pdf" hidden>
+    </div>
+    <div id="kb_progress" class="kb_hidden">
+      <div class="kb_prog_bar"><div id="kb_prog_fill"></div></div>
+      <span id="kb_prog_text">正在解析…</span>
+    </div>
+  </section>
+
+  <!-- 文档列表 -->
+  <section id="kb_list_card">
+    <div class="kb_list_head">
+      <h2>已入库文档</h2>
+      <button id="kb_refresh" title="刷新">刷新</button>
+    </div>
+    <ul id="kb_list"></ul>
+    <div id="kb_list_empty" class="kb_hidden">知识库还是空的，先上传一份文档吧～<br><small>提示：上传醒图 App 使用说明、功能介绍等文档后，即可在首页/模板/详情页通过悬浮球 hh 提问。</small></div>
+  </section>
+
+  <!-- 底部说明 -->
+  <footer id="kb_foot">
+    <p>RAG 数据流：浏览器上传 → Express 中间层解析切分 → TF-IDF 向量化 → MySQL 入库 → 检索 Top-K → 七牛云大模型生成回答</p>
+    <p><a href="index.html">返回首页</a> · 悬浮球 hh 可在首页 / 灵感 / 模板详情页直接提问</p>
+  </footer>
+
+</div>
+<script src="js/shi_kb.js"></script>
+</body>
+</html>
