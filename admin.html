@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-后台管理页面 | 学号:24002120423 姓名:石子卉 -->
+<title>后台管理 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+<style>
+  /* 后台管理页扩展样式（学号 24002120423） */
+  #shi_donut_chart { width: 100%; height: 210px; } /* ECharts 环形图容器需要显式高度 */
+  .shi_mgr_bar { display:flex; gap:8px; padding:0 14px 10px; }
+  .shi_mgr_bar input {
+    flex:1; height:34px; border:1px solid #e8eaef; border-radius:17px;
+    padding:0 14px; font-size:13px; font-family:inherit; outline:none;
+  }
+  .shi_mgr_bar input:focus { border-color:#ff6b35; }
+  .shi_mgr_btn {
+    height:34px; padding:0 14px; border:none; border-radius:17px; font-size:13px;
+    font-family:inherit; cursor:pointer; white-space:nowrap;
+  }
+  .shi_mgr_add { background:linear-gradient(135deg,#ff6b35,#f5520c); color:#fff; font-weight:600; }
+  .shi_mgr_act { display:flex; gap:6px; }
+  .shi_mgr_act button {
+    border:none; border-radius:6px; padding:4px 10px; font-size:12px;
+    font-family:inherit; cursor:pointer; background:#f1f2f6; color:#4b5563;
+  }
+  .shi_mgr_act button.shi_edit { background:#e8f1ff; color:#2563eb; }
+  .shi_mgr_act button.shi_del { background:#fdeaea; color:#e6392f; }
+  .shi_admin_guard { padding:56px 24px; text-align:center; color:#5b6068; }
+  .shi_admin_guard svg { width:44px; height:44px; color:#c6cad2; margin-bottom:12px; }
+  .shi_admin_guard h3 { font-size:17px; color:#22242a; margin:0 0 6px; }
+  .shi_admin_guard p { font-size:12px; margin:0 0 20px; }
+  .shi_admin_guard .shi_btn { display:inline-block; width:auto; padding:0 32px; text-decoration:none; }
+  /* 弹窗 */
+  .shi_modal { position:fixed; inset:0; z-index:90; background:rgba(17,20,28,.45);
+    display:flex; align-items:flex-end; justify-content:center; }
+  .shi_modal_box {
+    width:100%; max-width:430px; background:#fff; border-radius:18px 18px 0 0;
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom)); max-height:82vh; overflow:auto;
+    animation:shiUp .25s ease;
+  }
+  @keyframes shiUp { from { transform:translateY(30px); opacity:.4 } to { transform:none; opacity:1 } }
+  .shi_modal_head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .shi_modal_head h3 { margin:0; font-size:15px; }
+  .shi_modal_head button { border:none; background:#f1f2f6; width:28px; height:28px; border-radius:50%; cursor:pointer; color:#5b6068; }
+  .shi_modal_form .shi_form_row { margin-bottom:10px; }
+  .shi_modal_form label { display:block; font-size:12px; color:#5b6068; margin-bottom:4px; }
+  .shi_modal_form label i { color:#e6392f; font-style:normal; }
+  .shi_modal_form input, .shi_modal_form textarea {
+    width:100%; box-sizing:border-box; border:1px solid #e8eaef; border-radius:10px;
+    padding:8px 12px; font-size:13px; font-family:inherit; outline:none;
+  }
+  .shi_modal_form input:focus, .shi_modal_form textarea:focus { border-color:#ff6b35; }
+  .shi_modal_form textarea { min-height:64px; resize:vertical; }
+</style>
+</head>
+<body>
+<div id="shi_app">
+  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+
+  <header id="shi_header">
+    <div class="shi_header_inner">
+      <a class="shi_header_back" href="profile.html" title="返回我的">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <span class="shi_header_title">后台管理</span>
+      <div class="shi_header_right"><a class="shi_avatar_mini" href="login.html">石</a></div>
+    </div>
+  </header>
+
+  <main class="shi_page_body_nofab">
+    <div style="padding:12px 16px 0;font-size:12px;color:#9aa0aa">
+      <a href="profile.html" style="color:#9aa0aa">我的</a> / <span style="color:#22242a">后台管理</span>
+      <span style="float:right">更新于 2026-10-17 19:06</span>
+    </div>
+
+    <!-- 分段切换 -->
+    <div class="shi_admin_seg" id="shi_admin_seg">
+      <button type="button" class="is_active" data-view="overview">概览</button>
+      <button type="button" data-view="templates">模板管理</button>
+      <button type="button" data-view="works">作品管理</button>
+      <button type="button" data-view="articles">教程管理</button>
+    </div>
+
+    <!-- 统计卡片（接口 4：shiDashboard） -->
+    <div class="shi_stat_grid" id="shi_stat_grid"></div>
+
+    <!-- 折线图 -->
+    <div class="shi_panel">
+      <div class="shi_panel_head"><h3>近 7 天活跃趋势</h3><span>单位：人</span></div>
+      <div class="shi_chart_wrap" id="shi_week_chart"></div>
+    </div>
+
+    <!-- 排名条 -->
+    <div class="shi_panel">
+      <div class="shi_panel_head"><h3>模板分类使用排行</h3><span>TOP 5</span></div>
+      <ul id="shi_rank_list"></ul>
+    </div>
+
+    <!-- 环形占比图 -->
+    <div class="shi_panel">
+      <div class="shi_panel_head"><h3>分类使用占比</h3><span>近 30 天</span></div>
+      <div id="shi_donut_chart"></div>
+    </div>
+
+    <!-- 数据明细表 -->
+    <div class="shi_panel">
+      <div class="shi_panel_head"><h3>分类数据明细</h3><span>共 5 条</span></div>
+      <div class="shi_table_wrap">
+        <table class="shi_table">
+          <thead>
+            <tr><th>序号</th><th>分类</th><th>使用次数</th><th>状态</th></tr>
+          </thead>
+          <tbody id="shi_admin_table"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- 通用管理面板（模板/作品/教程 三个实体的 CRUD：列表/搜索/分页/新增/编辑/删除） -->
+  <div id="shi_mgr_wrap" style="display:none">
+    <div class="shi_panel">
+      <div class="shi_panel_head"><h3 id="shi_mgr_title">模板管理</h3><span id="shi_mgr_total"></span></div>
+      <div class="shi_mgr_bar">
+        <input type="search" id="shi_mgr_kw" placeholder="搜索…" autocomplete="off">
+        <button type="button" class="shi_mgr_btn shi_mgr_add" id="shi_mgr_add">＋ 新增</button>
+      </div>
+      <div class="shi_table_wrap">
+        <table class="shi_table">
+          <thead><tr id="shi_mgr_thead"></tr></thead>
+          <tbody id="shi_mgr_tbody"></tbody>
+        </table>
+      </div>
+      <div class="shi_pager" id="shi_mgr_pager"></div>
+    </div>
+    <div style="height:76px"></div>
+  </div>
+
+  <!-- 未登录拦截页（管理接口未登录返回 401，这里做页面级拦截） -->
+  <div id="shi_admin_guard" class="shi_admin_guard" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+    <h3>需要管理员登录</h3>
+    <p>后台管理接口已启用 token 鉴权，未登录访问将返回 401。<br>请使用演示账号 13800002423 / 密码 123456 登录。</p>
+    <a class="shi_btn shi_btn_primary" href="login.html">去登录</a>
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div id="shi_mgr_modal" class="shi_modal" style="display:none">
+    <div class="shi_modal_box">
+      <div class="shi_modal_head">
+        <h3 id="shi_modal_title">新增模板</h3>
+        <button type="button" id="shi_modal_close">✕</button>
+      </div>
+      <form class="shi_modal_form" id="shi_modal_form"></form>
+    </div>
+  </div>
+
+</div>
+<script src="js/echarts.min.js"></script> <!-- 图表库本地引入（npm 镜像下载，无 CDN） -->
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+</body>
+</html>
