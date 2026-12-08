@@ -1,0 +1,17 @@
+{
+  "name": "shixingtu-llm-backend",
+  "version": "1.0.0",
+  "description": "醒图App仿站 RAG 知识库问答系统 - Express 中间层 (学号 24002120423)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.11.5",
+    "pdf-parse": "^1.1.1"
+  }
+}
