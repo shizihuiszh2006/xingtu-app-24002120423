@@ -1,4 +1,4 @@
-// db.js ------ MySQL 连接池与初始化建库建表（学号 24002120423）
+﻿// db.js ------ MySQL 连接池与初始化建库建表（学号 24002120423）
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
@@ -28,7 +28,7 @@ async function init() {
   await bare.end();
 
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS kb_documents (
+    CREATE TABLE IF NOT EXISTS shi_kb_documents (
       id INT AUTO_INCREMENT PRIMARY KEY,
       filename VARCHAR(255) NOT NULL COMMENT '原始文件名',
       filetype VARCHAR(20)  NOT NULL COMMENT 'txt/md/pdf',
@@ -42,7 +42,7 @@ async function init() {
   `);
 
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS kb_chunks (
+    CREATE TABLE IF NOT EXISTS shi_kb_chunks (
       id INT AUTO_INCREMENT PRIMARY KEY,
       doc_id INT NOT NULL COMMENT '所属文档 id',
       seq INT NOT NULL DEFAULT 0 COMMENT '片段序号',
@@ -54,7 +54,7 @@ async function init() {
   `);
 
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS chat_sessions (
+    CREATE TABLE IF NOT EXISTS shi_chat_sessions (
       id VARCHAR(64) PRIMARY KEY COMMENT '前端生成的会话 id',
       title VARCHAR(128) NOT NULL DEFAULT '新会话',
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -62,7 +62,7 @@ async function init() {
   `);
 
   await pool.query(`
-    CREATE TABLE IF NOT EXISTS chat_messages (
+    CREATE TABLE IF NOT EXISTS shi_chat_messages (
       id INT AUTO_INCREMENT PRIMARY KEY,
       session_id VARCHAR(64) NOT NULL COMMENT '所属会话 id',
       role ENUM('user','assistant') NOT NULL COMMENT '消息角色',

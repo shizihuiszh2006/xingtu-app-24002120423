@@ -1,4 +1,4 @@
-// routes/kb.js ------ 知识库文件上传 / 文档列表 / 删除（RAG 选题必做模块）
+﻿// routes/kb.js ------ 知识库文件上传 / 文档列表 / 删除（RAG 选题必做模块）
 const express = require('express');
 const multer = require('multer');
 const fs = require('fs');
@@ -40,14 +40,14 @@ router.post('/upload', upload.single('file'), async (req, res) => {
       return res.json({ code: 2, msg: '文件解析后没有可用文本内容', data: null });
     }
     const [docRes] = await pool.query(
-      'INSERT INTO kb_documents (filename, filetype, size, chunk_count, status, saved_path) VALUES (?,?,?,?,?,?)',
+      'INSERT INTO shi_kb_documents (filename, filetype, size, chunk_count, status, saved_path) VALUES (?,?,?,?,?,?)',
       [original, filetype, req.file.size, chunks.length, 'parsed', req.file.filename]
     );
     const docId = docRes.insertId;
     const rows = chunks.map((content, seq) => [docId, seq, content, vectorize(content)]);
     for (let i = 0; i < rows.length; i += 50) {
       await pool.query(
-        'INSERT INTO kb_chunks (doc_id, seq, content, tokens_json) VALUES ' +
+        'INSERT INTO shi_kb_chunks (doc_id, seq, content, tokens_json) VALUES ' +
         rows.slice(i, i + 50).map(() => '(?,?,?,?)').join(','),
         rows.slice(i, i + 50).flat()
       );
@@ -65,7 +65,7 @@ router.post('/upload', upload.single('file'), async (req, res) => {
 router.get('/documents', async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, filename, filetype, size, chunk_count, status, error, created_at FROM kb_documents ORDER BY id DESC'    );
+      'SELECT id, filename, filetype, size, chunk_count, status, error, created_at FROM shi_kb_documents ORDER BY id DESC'    );
     res.json({ code: 0, msg: 'ok', data: rows });
   } catch (e) {
     res.json({ code: 5003, msg: '查询失败：' + e.message, data: null });
@@ -76,7 +76,7 @@ router.get('/documents', async (req, res) => {
 router.get('/documents/:id/chunks', async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, seq, content FROM kb_chunks WHERE doc_id = ? ORDER BY seq ASC',
+      'SELECT id, seq, content FROM shi_kb_chunks WHERE doc_id = ? ORDER BY seq ASC',
       [Number(req.params.id)]
     );
     res.json({ code: 0, msg: 'ok', data: rows });
@@ -89,10 +89,10 @@ router.get('/documents/:id/chunks', async (req, res) => {
 router.delete('/documents/:id', async (req, res) => {
   const id = Number(req.params.id);
   try {
-    const [docs] = await pool.query('SELECT id, saved_path FROM kb_documents WHERE id = ?', [id]);
+    const [docs] = await pool.query('SELECT id, saved_path FROM shi_kb_documents WHERE id = ?', [id]);
     if (!docs.length) return res.json({ code: 3, msg: '文档不存在', data: null });
-    await pool.query('DELETE FROM kb_chunks WHERE doc_id = ?', [id]);
-    await pool.query('DELETE FROM kb_documents WHERE id = ?', [id]);
+    await pool.query('DELETE FROM shi_kb_chunks WHERE doc_id = ?', [id]);
+    await pool.query('DELETE FROM shi_kb_documents WHERE id = ?', [id]);
     const fp = path.join(uploadDir, docs[0].saved_path || '');
     if (docs[0].saved_path && fs.existsSync(fp)) fs.unlinkSync(fp);
     res.json({ code: 0, msg: 'ok', data: { id } });

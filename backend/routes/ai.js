@@ -1,4 +1,4 @@
-// routes/ai.js ------ /api/ai/chat 检索增强问答（RAG），支持 SSE 流式输出
+﻿// routes/ai.js ------ /api/ai/chat 检索增强问答（RAG），支持 SSE 流式输出
 // 流程：用户提问 -> 知识库向量检索 Top-K 片段 -> 拼装提示词 -> 七牛云 LLM 生成 -> 回复 + 引用来源
 const express = require('express');
 const { pool } = require('../db');
@@ -32,7 +32,7 @@ function buildSystemPrompt(context) {
 async function retrieve(query, topK) {
   const [chunks] = await pool.query(
     'SELECT c.id, c.doc_id, c.seq, c.content, c.tokens_json AS tokens, d.filename ' +
-    'FROM kb_chunks c JOIN kb_documents d ON d.id = c.doc_id WHERE d.status = ?',
+    'FROM shi_kb_chunks c JOIN shi_kb_documents d ON d.id = c.doc_id WHERE d.status = ?',
     ['parsed']
   );
   if (!chunks.length) return [];
@@ -47,7 +47,7 @@ async function retrieve(query, topK) {
 // 会话历史：取最近 N 轮（上下文管理）
 async function loadHistory(sessionId, limit) {
   const [rows] = await pool.query(
-    "SELECT role, content FROM chat_messages WHERE session_id = ? ORDER BY id DESC LIMIT ?",
+    "SELECT role, content FROM shi_chat_messages WHERE session_id = ? ORDER BY id DESC LIMIT ?",
     [sessionId, limit]
   );
   return rows.reverse().map(r => ({ role: r.role, content: r.content }));
@@ -119,11 +119,11 @@ router.post('/chat', async (req, res) => {
 
     // 3. 会话与用户消息落库
     await pool.query(
-      'INSERT IGNORE INTO chat_sessions (id, title) VALUES (?, ?)',
+      'INSERT IGNORE INTO shi_chat_sessions (id, title) VALUES (?, ?)',
       [sessionId, text.slice(0, 40)]
     );
     await pool.query(
-      "INSERT INTO chat_messages (session_id, role, content) VALUES (?, 'user', ?)",
+      "INSERT INTO shi_chat_messages (session_id, role, content) VALUES (?, 'user', ?)",
       [sessionId, text]
     );
 
@@ -139,7 +139,7 @@ router.post('/chat', async (req, res) => {
         res.write('data: ' + JSON.stringify({ delta: reply.slice(i, i + CHUNK) }) + '\n\n');
       }
       await pool.query(
-        "INSERT INTO chat_messages (session_id, role, content, sources_json) VALUES (?, 'assistant', ?, ?)",
+        "INSERT INTO shi_chat_messages (session_id, role, content, sources_json) VALUES (?, 'assistant', ?, ?)",
         [sessionId, reply, JSON.stringify(sources)]
       );
       res.write('data: ' + JSON.stringify({ done: true, sources }) + '\n\n');
@@ -147,7 +147,7 @@ router.post('/chat', async (req, res) => {
     } else {
       const reply = await callLLM(messages);
       await pool.query(
-        "INSERT INTO chat_messages (session_id, role, content, sources_json) VALUES (?, 'assistant', ?, ?)",
+        "INSERT INTO shi_chat_messages (session_id, role, content, sources_json) VALUES (?, 'assistant', ?, ?)",
         [sessionId, reply, JSON.stringify(sources)]
       );
       console.log('[ai] 模型返回:', reply.slice(0, 120) + (reply.length > 120 ? '...' : ''));
@@ -163,7 +163,7 @@ router.post('/chat', async (req, res) => {
 router.get('/history', async (req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, role, content, sources_json, created_at FROM chat_messages WHERE session_id = ? ORDER BY id ASC',
+      'SELECT id, role, content, sources_json, created_at FROM shi_chat_messages WHERE session_id = ? ORDER BY id ASC',
       [String(req.query.sessionId || '')]
     );
     res.json({ code: 0, msg: 'ok', data: rows });
@@ -175,7 +175,7 @@ router.get('/history', async (req, res) => {
 // DELETE /api/ai/history?sessionId=xxx  清空会话
 router.delete('/history', async (req, res) => {
   try {
-    await pool.query('DELETE FROM chat_messages WHERE session_id = ?', [String(req.query.sessionId || '')]);
+    await pool.query('DELETE FROM shi_chat_messages WHERE session_id = ?', [String(req.query.sessionId || '')]);
     res.json({ code: 0, msg: 'ok', data: null });
   } catch (e) {
     res.json({ code: 5007, msg: '删除失败：' + e.message, data: null });
