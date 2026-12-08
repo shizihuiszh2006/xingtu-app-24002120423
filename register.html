@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-注册页 | 学号:24002120423 姓名:石子卉 -->
+<title>注册 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+</head>
+<body>
+<div id="shi_app">
+
+  <!-- 注册页（接口 12：POST /api/shi/user/register） -->
+  <div class="shi_login_wrap">
+
+    <div class="shi_login_logo">
+      <span class="shi_logo_mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-6 4 4 5-8 5 6"/><circle cx="18" cy="6" r="2" fill="#fff" stroke="none"/></svg>
+      </span>
+      <h1>醒 图</h1>
+      <p>XINGTU · 创建你的修图账号</p>
+    </div>
+
+    <form class="shi_login_form" id="shi_register_form" autocomplete="off">
+      <h2>手机号注册</h2>
+
+      <div class="shi_form_row">
+        <label for="shi_reg_phone">手机号 <i>*</i></label>
+        <input type="tel" id="shi_reg_phone" maxlength="11" placeholder="请输入 11 位手机号">
+        <div class="shi_err">请输入正确的 11 位手机号</div>
+      </div>
+
+      <div class="shi_form_row">
+        <label for="shi_reg_nick">昵称 <i>*</i></label>
+        <input type="text" id="shi_reg_nick" maxlength="12" placeholder="2-12 个字符">
+        <div class="shi_err">昵称需为 2-12 个字符</div>
+      </div>
+
+      <div class="shi_form_row">
+        <label for="shi_reg_pwd">密码 <i>*</i></label>
+        <input type="password" id="shi_reg_pwd" placeholder="密码（6-20 位）">
+        <div class="shi_err">密码不能少于 6 位</div>
+      </div>
+
+      <div class="shi_form_row">
+        <label for="shi_reg_pwd2">确认密码 <i>*</i></label>
+        <input type="password" id="shi_reg_pwd2" placeholder="再次输入密码">
+        <div class="shi_err">两次输入的密码不一致</div>
+      </div>
+
+      <button type="submit" class="shi_btn shi_btn_primary shi_btn_block">注 册</button>
+
+      <label class="shi_login_agree">
+        <input type="checkbox" checked>
+        <span>我已阅读并同意《用户协议》和《隐私政策》。注册即表示同意以上条款（仅作课程作业演示）。</span>
+      </label>
+    </form>
+
+    <div class="shi_login_foot">
+      已有账号？<a href="login.html" style="color:#f5520c;font-weight:600">直接登录</a><br>
+      © 2026 醒图 App 仿站 · 24002120423 石子卉 · 仅用于课程作业学习
+    </div>
+
+  </div>
+
+</div>
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+</body>
+</html>
