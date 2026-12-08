@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-模板详情(三级内容页) | 学号:24002120423 姓名:石子卉 -->
+<title>模板详情 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+<link rel="stylesheet" href="css/shi_hh.css">
+</head>
+<body>
+<div id="shi_app">
+
+  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+
+  <header id="shi_header">
+    <div class="shi_header_inner">
+      <a class="shi_header_back" href="templates.html" title="返回模板中心">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <span class="shi_header_title">模板详情</span>
+      <div class="shi_header_right"><a class="shi_avatar_mini" href="login.html">石</a></div>
+    </div>
+  </header>
+
+  <!-- 详情主体（接口 5：组合查询 shiFeed + shiTemplates） -->
+  <main id="shi_detail_wrap" class="shi_page_body_nofab">
+    <!-- 面包屑（三级页面） -->
+    <div style="padding:11px 16px 0;font-size:12px;color:#9aa0aa">
+      <a href="index.html" style="color:#9aa0aa">首页</a> /
+      <a href="templates.html" style="color:#9aa0aa">模板中心</a> /
+      <span style="color:#22242a" id="shi_crumb_title">模板详情</span>
+    </div>
+
+    <div class="shi_detail_cover" id="shi_detail_cover"></div>
+
+    <div class="shi_detail_info">
+      <h1 id="shi_detail_title">加载中…</h1>
+      <div class="shi_detail_tags">
+        <span class="shi_badge" id="shi_detail_tag">—</span>
+        <span class="shi_badge shi_badge_gray">高清导出</span>
+        <span class="shi_badge shi_badge_gray">支持批量</span>
+      </div>
+      <p class="shi_detail_desc" id="shi_detail_desc">
+        本模板使用醒图专业调色面板完成：先通过「智能抠图」分离主体，再用 HSL
+        工具统一肤色，最后叠加质感滤镜并微调颗粒度，呈现柔和的高级氛围。套用后可在下方自由调节参数。
+      </p>
+    </div>
+
+    <ul class="shi_rows">
+      <li><b>创作者</b><span id="shi_detail_author">—</span></li>
+      <li><b>收藏数</b><span id="shi_detail_likes">—</span></li>
+      <li><b>编号</b><span id="shi_detail_id">—</span></li>
+      <li><b>适用场景</b><span id="shi_detail_scene">人像写真 / 日常记录 / 社交媒体</span></li>
+      <li><b>输出格式</b><span>JPG、PNG（最高 4K）</span></li>
+    </ul>
+
+    <div class="shi_detail_actions">
+      <button type="button" class="shi_btn shi_btn_ghost" id="shi_fav_btn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.8 5.6a5.5 5.5 0 00-7.8 0L12 6.6l-1-1a5.5 5.5 0 00-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 000-7.8z"/></svg>
+        收藏
+      </button>
+      <button type="button" class="shi_btn shi_btn_primary" id="shi_use_btn">立即使用</button>
+    </div>
+
+    <!-- 调色参数面板 -->
+    <div class="shi_slider_box">
+      <h3>调色参数 <span>实时预览</span></h3>
+      <div class="shi_slider_row">
+        <label>亮度 <output>0</output></label>
+        <input type="range" min="-100" max="100" value="0">
+      </div>
+      <div class="shi_slider_row">
+        <label>对比度 <output>0</output></label>
+        <input type="range" min="-100" max="100" value="0">
+      </div>
+      <div class="shi_slider_row">
+        <label>饱和度 <output>0</output></label>
+        <input type="range" min="-100" max="100" value="0">
+      </div>
+      <div class="shi_slider_row">
+        <label>颗粒度 <output>0</output></label>
+        <input type="range" min="0" max="100" value="0">
+      </div>
+      <button type="button" class="shi_btn shi_btn_ghost shi_btn_sm shi_mt12" id="shi_reset_btn">重置参数</button>
+    </div>
+  </main>
+
+</div>
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+<script src="js/shi_hh.js"></script>
+</body>
+</html>

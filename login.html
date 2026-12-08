@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-登录页 | 学号:24002120423 姓名:石子卉 -->
+<title>登录 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+</head>
+<body>
+<div id="shi_app">
+
+  <!-- 登录页（接口 8：登录表单校验） -->
+  <div class="shi_login_wrap">
+
+    <div class="shi_login_logo">
+      <span class="shi_logo_mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-6 4 4 5-8 5 6"/><circle cx="18" cy="6" r="2" fill="#fff" stroke="none"/></svg>
+      </span>
+      <h1>醒 图</h1>
+      <p>XINGTU · 让每一张照片都醒过来</p>
+    </div>
+
+    <form class="shi_login_form" id="shi_login_form" autocomplete="off">
+      <h2>手机号登录</h2>
+
+      <div class="shi_form_row">
+        <label for="shi_login_phone">手机号 <i>*</i></label>
+        <input type="tel" id="shi_login_phone" maxlength="11" placeholder="请输入 11 位手机号">
+        <div class="shi_err">请输入正确的 11 位手机号</div>
+      </div>
+
+      <div class="shi_form_row">
+        <label for="shi_login_pwd">密码 <i>*</i></label>
+        <input type="password" id="shi_login_pwd" placeholder="密码（至少 6 位）">
+        <div class="shi_err">密码不能少于 6 位</div>
+      </div>
+
+      <div class="shi_login_extra">
+        <a href="javascript:void(0)">验证码登录</a>
+        <a href="register.html">没有账号？立即注册</a>
+      </div>
+
+      <p id="shi_login_state" style="margin:6px 0 0;font-size:11px;color:#9aa0aa;text-align:center"></p>
+
+      <button type="submit" class="shi_btn shi_btn_primary shi_btn_block">登 录</button>
+
+      <label class="shi_login_agree">
+        <input type="checkbox" checked>
+        <span>我已阅读并同意《用户协议》和《隐私政策》，并授权醒图使用本账号信息（仅作课程作业演示，不会真实提交）。</span>
+      </label>
+    </form>
+
+    <div class="shi_login_foot">
+      演示账号：13800002423 / 密码：123456（密码经 SHA-256 加盐存储）<br>
+      © 2026 醒图 App 仿站 · 24002120423 石子卉 · 仅用于课程作业学习
+    </div>
+
+  </div>
+
+</div>
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-模板中心(二级栏目页) | 学号:24002120423 姓名:石子卉 -->
+<title>模板中心 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+<link rel="stylesheet" href="css/shi_hh.css">
+<style>
+  /* 分页条（本页专用，仍以 shi_ 前缀命名） */
+  .shi_pager { display: flex; justify-content: center; gap: 7px; padding: 16px 0 4px; }
+  .shi_pager button {
+    min-width: 32px; height: 32px; padding: 0 10px;
+    border-radius: 9px; background: #fff; border: 1px solid #e8eaef;
+    color: #5b6068; font-size: 13px; transition: all .2s;
+  }
+  .shi_pager button:disabled { opacity: .4; }
+  .shi_pager button.is_active {
+    background: linear-gradient(135deg, #ff6b35, #f5520c);
+    border-color: transparent; color: #fff; font-weight: 600;
+  }
+  /* 搜索框（本页专用，接口：GET /api/shi/templates/search） */
+  .shi_search_bar {
+    display: flex; align-items: center; gap: 8px;
+    margin: 10px 16px 2px; padding: 0 12px;
+    height: 38px; border-radius: 19px;
+    background: #fff; border: 1px solid #e8eaef;
+    transition: border-color .2s;
+  }
+  .shi_search_bar:focus-within { border-color: #ff6b35; }
+  .shi_search_bar svg { width: 16px; height: 16px; flex: 0 0 auto; color: #9aa0aa; }
+  .shi_search_bar input {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-size: 13px; font-family: inherit; color: #22242a;
+  }
+  .shi_search_bar input::placeholder { color: #b7bcc5; }
+</style>
+</head>
+<body>
+<div id="shi_app">
+
+  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+
+  <header id="shi_header">
+    <div class="shi_header_inner">
+      <a class="shi_header_back" href="index.html" title="返回首页">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <span class="shi_header_title">模板中心</span>
+      <div class="shi_header_right"><a class="shi_avatar_mini" href="login.html">石</a></div>
+    </div>
+  </header>
+
+  <main class="shi_page_body">
+    <!-- 面包屑（二级页面） -->
+    <div style="padding:11px 16px 0;font-size:12px;color:#9aa0aa">
+      <a href="index.html" style="color:#9aa0aa">首页</a> / <span style="color:#22242a">模板中心</span>
+    </div>
+
+    <div class="shi_search_bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="shi_search_input" placeholder="搜索模板名称 / 分类 / 简介" autocomplete="off">
+    </div>
+
+    <div class="shi_sec_head" style="padding-bottom:6px">
+      <h2>精选模板</h2>
+      <span class="shi_more" id="shi_tpl_count">加载中…</span>
+    </div>
+    <p style="padding:0 16px 8px;font-size:12px;color:#5b6068">数据由 Express + MySQL 真实接口动态加载（列表 / 分类 / 搜索 / 分页）。</p>
+
+    <!-- 分类筛选（接口 2：shiTemplates） -->
+    <div class="shi_chips" id="shi_tpl_chips"></div>
+    <div class="shi_grid2" id="shi_tpl_grid"></div>
+    <div id="shi_tpl_pager"></div>
+  </main>
+
+  <nav id="shi_tabbar">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>首页</a>
+    <a href="templates.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>模板</a>
+    <a href="edit.html" class="shi_tab_center"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>编辑</a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>我的</a>
+    <a href="login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>登录</a>
+  </nav>
+
+</div>
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+<script src="js/shi_hh.js"></script>
+</body>
+</html>

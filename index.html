@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-首页 | 学号:24002120423 姓名:石子卉 -->
+<title>首页 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+<link rel="stylesheet" href="css/shi_hh.css">
+</head>
+<body>
+<div id="shi_app">
+
+  <!-- 状态栏（模拟手机系统） -->
+  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+
+  <!-- 顶部大 Banner（秋日主题，图形由 SVG 代码绘制，无图片素材） -->
+  <section id="shi_home_banner" aria-label="秋日活动横幅">
+    <svg class="shi_banner_art" viewBox="0 0 420 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="shi_bf1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f5efe2"/><stop offset="1" stop-color="#d9c9a4"/>
+        </linearGradient>
+        <linearGradient id="shi_bf2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#efe3c8"/><stop offset="1" stop-color="#b99a5e"/>
+        </linearGradient>
+        <linearGradient id="shi_bf3" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fdfbf4"/><stop offset="1" stop-color="#cbb98d"/>
+        </linearGradient>
+        <linearGradient id="shi_bf4" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8d9b4"/><stop offset="1" stop-color="#8f7440"/>
+        </linearGradient>
+      </defs>
+      <!-- 光斑 -->
+      <circle cx="60" cy="30" r="46" fill="#ffd98a" opacity=".18"/>
+      <circle cx="150" cy="14" r="30" fill="#ffe9b0" opacity=".14"/>
+      <circle cx="380" cy="200" r="60" fill="#ffcf7a" opacity=".12"/>
+      <!-- 右侧穿搭照片拼贴（圆角卡片模拟） -->
+      <g transform="rotate(8 330 60)">
+        <rect x="292" y="18" width="58" height="76" rx="8" fill="url(#shi_bf2)"/>
+        <rect x="298" y="34" width="20" height="34" rx="6" fill="#7a6236" opacity=".55"/>
+        <rect x="322" y="34" width="20" height="34" rx="6" fill="#9c8250" opacity=".5"/>
+      </g>
+      <g transform="rotate(-6 268 96)">
+        <rect x="238" y="58" width="60" height="80" rx="8" fill="url(#shi_bf3)"/>
+        <path d="M256 84 q12 -16 24 0 v30 q-12 8 -24 0 z" fill="#6f5a30" opacity=".6"/>
+      </g>
+      <g transform="rotate(10 356 138)">
+        <rect x="322" y="102" width="62" height="82" rx="8" fill="url(#shi_bf4)"/>
+        <rect x="334" y="120" width="38" height="46" rx="10" fill="#f2ead4" opacity=".75"/>
+      </g>
+      <g transform="rotate(-9 300 178)">
+        <rect x="268" y="148" width="56" height="72" rx="8" fill="url(#shi_bf1)"/>
+        <path d="M284 170 q12 -10 24 0 v26 q-12 8 -24 0 z" fill="#8a7040" opacity=".5"/>
+      </g>
+      <!-- 速来试试 手写标签 -->
+      <g transform="rotate(-8 348 196)">
+        <rect x="312" y="184" width="74" height="24" rx="12" fill="#fdf8ea" opacity=".92"/>
+        <text x="349" y="200" text-anchor="middle" font-size="12" fill="#7a5a1c" font-family="KaiTi, STKaiti, serif">速来试试</text>
+      </g>
+      <!-- 飘落的秋叶 -->
+      <g fill="#e8a23c" opacity=".8">
+        <path d="M36 60 q8 -10 18 -4 q-2 12 -14 12 q-6 -2 -4 -8z"/>
+        <path d="M96 130 q7 -9 16 -3 q-2 10 -12 10 q-6 -1 -4 -7z" opacity=".65"/>
+        <path d="M200 44 q6 -8 14 -3 q-2 9 -11 9 q-5 -1 -3 -6z" opacity=".5"/>
+      </g>
+      <g fill="#c97f2a" opacity=".55">
+        <path d="M64 176 q7 -9 16 -3 q-2 10 -12 10 q-6 -1 -4 -7z"/>
+        <path d="M180 150 q6 -7 13 -3 q-2 8 -10 8 q-5 -1 -3 -5z" opacity=".7"/>
+      </g>
+    </svg>
+
+    <a class="shi_banner_vip" href="login.html">
+      <span class="shi_vip_word">VIP</span><em>查看权益 ›</em>
+    </a>
+    <a class="shi_banner_search" href="templates.html" title="搜索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </a>
+    <h1 class="shi_banner_title">秋日<i>'</i></h1>
+    <p class="shi_banner_sub">AUTUMN MOMENTS · 定格季节感</p>
+    <div class="shi_banner_dots" id="shi_banner_dots"><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <!-- 页面主体 -->
+  <main class="shi_page_body">
+
+    <!-- 导入照片 / 相机 双大按钮 -->
+    <div class="shi_actions">
+      <button type="button" class="shi_action_btn shi_action_import" id="shi_btn_import">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#b9f04a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        导入照片
+      </button>
+      <button type="button" class="shi_action_btn shi_action_camera" id="shi_btn_camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#171a0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        相机
+      </button>
+    </div>
+
+    <!-- 修实况Live / AI造型室 / 拼图 -->
+    <div class="shi_features">
+      <a class="shi_feature" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3c4a1c" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="#3c4a1c" stroke="none"/></svg>
+        修实况Live
+      </a>
+      <a class="shi_feature" href="templates.html">
+        <svg viewBox="0 0 24 24" fill="#3c4a1c"><path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8z"/><path d="M18.5 15l1 2.6 2.5 1-2.5 1-1 2.4-1-2.4-2.5-1 2.5-1z"/></svg>
+        AI造型室
+      </a>
+      <a class="shi_feature" href="templates.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3c4a1c" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>
+        拼图
+      </a>
+    </div>
+
+    <!-- 工具区：4 列 × 2 行 -->
+    <div class="shi_tools">
+      <a class="shi_tool" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><path d="M8 21h10a3 3 0 003-3V8"/><path d="M7 9.5l2.5 2.5L14 7.5" stroke-width="1.7"/></svg>
+        批量修图
+      </a>
+      <a class="shi_tool" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l3 4 3-4v6" stroke-width="1.6"/><path d="M16.5 9.5h3M16.5 12.5h3" stroke-width="1.6"/></svg>
+        画质超清
+      </a>
+      <a class="shi_tool" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L14 10"/><path d="M13 5l6 6-7 7H6v-6z"/><path d="M18 3l.8 2.2L21 6l-2.2.8L18 9l-.8-2.2L15 6l2.2-.8z" fill="#2b2e33" stroke="none"/></svg>
+        魔法消除
+      </a>
+      <a class="shi_tool" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4v6M20 4h-6"/><path d="M4 20v-6M4 20h6" stroke-dasharray="2.5 2.5"/></svg>
+        智能抠图
+      </a>
+      <a class="shi_tool" href="templates.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="12" rx="3"/><path d="M20 8v9a3 3 0 01-3 3H8"/><path d="M9 15l3-4 3 4z" fill="#2b2e33" stroke="none"/><circle cx="8" cy="8" r="1.3" fill="#2b2e33" stroke="none"/></svg>
+        一键出片
+      </a>
+      <a class="shi_tool" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke-width="1.6"/></svg>
+        AI修图
+      </a>
+      <a class="shi_tool" href="edit.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2b2e33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L15 9"/><path d="M14 4l6 6-7 7H7v-6z"/><path d="M19 2l.6 1.7L21 4.3l-1.4.6L19 7l-.6-2.1L17 4.3l1.4-.6z" fill="#2b2e33" stroke="none"/></svg>
+        一键消除
+      </a>
+      <a class="shi_tool" href="templates.html">
+        <svg viewBox="0 0 24 24" fill="#2b2e33"><circle cx="5" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="19" cy="19" r="1.8"/></svg>
+        所有工具
+      </a>
+    </div>
+
+    <!-- 为你推荐（接口 1：shiFeed，三列卡片） -->
+    <div class="shi_sec_head"><h2>为你推荐</h2><a class="shi_more" href="templates.html">→</a></div>
+    <div class="shi_rcmd" id="shi_home_feed"></div>
+
+  </main>
+
+  <!-- 底部 Tab 栏：修图 / 灵感 / 我的 -->
+  <nav id="shi_tabbar">
+    <a href="index.html" class="is_active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8.5 12.5l2.5-3 2.5 3M14 14l1.5-2 2 2" /><circle cx="9" cy="9" r="1.2"/></svg>
+      修图
+    </a>
+    <a href="templates.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 017 7c0 3.5-2.5 5.5-4 7-1 1-1.5 2-1.5 3h-3c0-1-.5-2-1.5-3-1.5-1.5-4-3.5-4-7a7 7 0 017-7z"/><path d="M10 22h4"/></svg>
+      灵感
+    </a>
+    <a href="profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      我的
+    </a>
+    <a href="knowledge.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 012-2h5v15H6a2 2 0 00-2 2z"/><path d="M20 19V6a2 2 0 00-2-2h-5v15h5a2 2 0 012 2z"/></svg>
+      知识库
+    </a>
+  </nav>
+
+</div>
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+<script src="js/shi_hh.js"></script>
+</body>
+</html>

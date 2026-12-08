@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- 醒图手机版App仿站-我的(个人设置) | 学号:24002120423 姓名:石子卉 -->
+<title>我的 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<meta name="author" content="24002120423 石子卉">
+<link rel="stylesheet" href="css/shi_style.css">
+</head>
+<body>
+<div id="shi_app">
+
+  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+
+  <header id="shi_header">
+    <div class="shi_header_inner">
+      <a class="shi_header_back" href="index.html" title="返回首页">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
+      <span class="shi_header_title">我的</span>
+      <div class="shi_header_right"><a class="shi_avatar_mini" href="login.html">石</a></div>
+    </div>
+  </header>
+
+  <main class="shi_page_body_nofab">
+    <!-- 用户信息头（登录后由 GET /api/shi/user/profile 填充） -->
+    <section class="shi_profile_head">
+      <div class="shi_profile_avatar" id="shi_pf_avatar">石</div>
+      <div>
+        <h1 id="shi_pf_head_name">石子卉</h1>
+        <p>学号 24002120423 · 普通会员</p>
+        <p id="shi_pf_head_meta">昵称：修图小石 · 138****2423</p>
+      </div>
+    </section>
+
+    <!-- 数据统计 -->
+    <ul class="shi_profile_nums">
+      <li><b id="shi_work_count">0</b><span>我的作品</span></li>
+      <li><b>32</b><span>我的收藏</span></li>
+      <li><b>156</b><span>使用模板</span></li>
+    </ul>
+
+    <!-- 我的作品（接口 3：shiWorks） -->
+    <div class="shi_sec_head"><h2>我的作品</h2><a class="shi_more">共 5 份</a></div>
+    <div class="shi_list" id="shi_work_list"></div>
+
+    <!-- 常用功能 -->
+    <div class="shi_sec_head"><h2>常用功能</h2></div>
+    <div class="shi_group" style="margin-top:0">
+      <a class="shi_cell" href="edit.html">
+        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M3 21l9-9"/></svg></span>
+        <div class="shi_cell_main">开始新的创作</div>
+        <span class="shi_arrow">›</span>
+      </a>
+      <a class="shi_cell" href="admin.html" id="shi_cell_admin">
+        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
+        <div class="shi_cell_main">后台管理（数据看板）</div>
+        <span class="shi_arrow">›</span>
+      </a>
+      <a class="shi_cell" href="about.html">
+        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>
+        <div class="shi_cell_main">关于醒图</div>
+        <span class="shi_arrow">›</span>
+      </a>
+    </div>
+
+    <!-- 个人设置表单 -->
+    <div class="shi_sec_head"><h2>账号设置</h2><span class="shi_more">保存后立即生效</span></div>
+    <form class="shi_form" id="shi_profile_form" autocomplete="off" style="padding-top:0">
+      <div class="shi_group" style="margin:0 0 12px;padding:15px">
+        <div class="shi_form_row">
+          <label for="shi_pf_nick">昵称 <i>*</i></label>
+          <input type="text" id="shi_pf_nick" value="修图小石" placeholder="2-12 个字符">
+          <div class="shi_hint">昵称将展示在你的作品与评论中</div>
+          <div class="shi_err">昵称不能少于 2 个字符</div>
+        </div>
+        <div class="shi_form_row">
+          <label for="shi_pf_city">所在城市</label>
+          <select id="shi_pf_city">
+            <option>辽宁 · 大连</option>
+            <option>辽宁 · 沈阳</option>
+            <option>北京</option>
+            <option>上海</option>
+            <option>其他城市</option>
+          </select>
+        </div>
+        <div class="shi_form_row">
+          <label for="shi_pf_sign">个性签名</label>
+          <textarea id="shi_pf_sign" placeholder="写点什么介绍自己…">用镜头记录生活，用醒图留住色彩。</textarea>
+        </div>
+        <button type="submit" class="shi_btn shi_btn_primary shi_btn_block">保存修改</button>
+      </div>
+    </form>
+
+    <!-- 通知偏好开关 -->
+    <div class="shi_group">
+      <div class="shi_group_title">通知偏好</div>
+      <div class="shi_cell">
+        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></span>
+        <div class="shi_cell_main">模板上新提醒</div>
+        <label class="shi_switch"><input type="checkbox" data-label="模板上新提醒" checked><i></i></label>
+      </div>
+      <div class="shi_cell">
+        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 00-7.8 0L12 6.6l-1-1a5.5 5.5 0 00-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 000-7.8z"/></svg></span>
+        <div class="shi_cell_main">社区互动通知</div>
+        <label class="shi_switch"><input type="checkbox" data-label="社区互动通知" checked><i></i></label>
+      </div>
+      <div class="shi_cell">
+        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+        <div class="shi_cell_main">活动推广邮件</div>
+        <label class="shi_switch"><input type="checkbox" data-label="活动推广邮件"><i></i></label>
+      </div>
+    </div>
+
+    <!-- 退出登录（POST /api/shi/user/logout 注销 token） -->
+    <div class="shi_group shi_mt12">
+      <a class="shi_cell" id="shi_btn_logout" href="javascript:void(0)" style="justify-content:center;color:#e6392f;font-weight:600">
+        退出登录
+      </a>
+    </div>
+  </main>
+
+  <nav id="shi_tabbar">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>首页</a>
+    <a href="templates.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>模板</a>
+    <a href="edit.html" class="shi_tab_center"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>编辑</a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>我的</a>
+    <a href="login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>登录</a>
+  </nav>
+
+</div>
+<script src="data/shi_data.js"></script>
+<script src="js/shi_utils.js"></script>
+<script src="js/shi_main.js"></script>
+</body>
+</html>
