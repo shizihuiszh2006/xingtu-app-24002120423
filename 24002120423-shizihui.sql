@@ -26,120 +26,6 @@ CREATE DATABASE /*!32312 IF NOT EXISTS*/ `shi_llm_kb` /*!40100 DEFAULT CHARACTER
 USE `shi_llm_kb`;
 
 --
--- Table structure for table `chat_messages`
---
-
-DROP TABLE IF EXISTS `chat_messages`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `chat_messages` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `session_id` varchar(64) NOT NULL COMMENT '所属会话 id',
-  `role` enum('user','assistant') NOT NULL COMMENT '消息角色',
-  `content` mediumtext NOT NULL COMMENT '消息内容',
-  `sources_json` text COMMENT '引用来源 JSON（assistant 专用）',
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `idx_session` (`session_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='消息表';
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `chat_messages`
---
-
-LOCK TABLES `chat_messages` WRITE;
-/*!40000 ALTER TABLE `chat_messages` DISABLE KEYS */;
-INSERT INTO `chat_messages` VALUES (1,'test-001','user','你好，你是谁？',NULL,'2026-12-06 11:36:42'),(2,'test-001','assistant','你好，我是 **hh**，醒图 App 的智能客服。  \n\n我可以帮你解答醒图 App 的使用问题，比如：\n\n- 人像精修、智能抠图、滤镜调色  \n- 智能拼图、模板中心  \n- 功能规则与操作建议  \n\n有什么醒图相关的问题，都可以问我～','[]','2026-12-06 11:37:13'),(3,'test-002','user','醒图会员多少钱一个月？能随时取消吗？',NULL,'2026-12-06 11:40:58'),(4,'test-002','user','醒图会员多少钱一个月？能随时取消吗？',NULL,'2026-12-06 11:41:28'),(5,'test-002','assistant','- 醒图会员每月 **18 元**。\n- 支持 **随时取消**，开通后可按需关闭，不会产生额外绑定问题。\n\n来源：《xingtu-guide.txt》(#1 六-1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.181},{\"filename\":\"xingtu-guide.txt\",\"seq\":0,\"score\":0.0589}]','2026-12-06 11:41:29'),(6,'hh-mxbarl2x-9wxk78','user','醒图会员多少钱一个月？',NULL,'2026-12-06 11:43:58'),(7,'hh-mxbarl2x-9wxk78','assistant','醒图会员每月 **18元**，可以随时取消～ 😊\n\n来源：xingtu-guide.txt(片段1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.1331},{\"filename\":\"xingtu-guide.txt\",\"seq\":0,\"score\":0.0931}]','2026-12-06 11:44:03'),(8,'hh-mxbaypsd-bwdjwu','user','醒图会员一个月多少钱',NULL,'2026-12-06 11:49:31'),(9,'hh-mxbaypsd-bwdjwu','assistant','醒图会员是 **18 元/月**，开通后可使用部分高级滤镜和素材，且 **可随时取消**。\n\n来源：《xingtu-guide.txt》(片段1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.1331},{\"filename\":\"xingtu-guide.txt\",\"seq\":0,\"score\":0.0931}]','2026-12-06 11:49:32');
-/*!40000 ALTER TABLE `chat_messages` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `chat_sessions`
---
-
-DROP TABLE IF EXISTS `chat_sessions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `chat_sessions` (
-  `id` varchar(64) NOT NULL COMMENT '前端生成的会话 id',
-  `title` varchar(128) NOT NULL DEFAULT '新会话',
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='会话表';
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `chat_sessions`
---
-
-LOCK TABLES `chat_sessions` WRITE;
-/*!40000 ALTER TABLE `chat_sessions` DISABLE KEYS */;
-INSERT INTO `chat_sessions` VALUES ('hh-mxbarl2x-9wxk78','醒图会员多少钱一个月？','2026-12-06 11:43:58'),('hh-mxbaypsd-bwdjwu','醒图会员一个月多少钱','2026-12-06 11:49:31'),('test-001','你好，你是谁？','2026-12-06 11:36:42'),('test-002','醒图会员多少钱一个月？能随时取消吗？','2026-12-06 11:40:58');
-/*!40000 ALTER TABLE `chat_sessions` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `kb_chunks`
---
-
-DROP TABLE IF EXISTS `kb_chunks`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `kb_chunks` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `doc_id` int NOT NULL COMMENT '所属文档 id',
-  `seq` int NOT NULL DEFAULT '0' COMMENT '片段序号',
-  `content` mediumtext NOT NULL COMMENT '片段原文',
-  `tokens_json` mediumtext NOT NULL COMMENT '向量化结果（词频 JSON）',
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  KEY `idx_doc` (`doc_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='知识库片段与向量表';
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `kb_chunks`
---
-
-LOCK TABLES `kb_chunks` WRITE;
-/*!40000 ALTER TABLE `kb_chunks` DISABLE KEYS */;
-INSERT INTO `kb_chunks` VALUES (3,2,0,'醒图 App 使用说明（测试知识文档）\n\n一、关于醒图\n醒图是一款图片编辑类手机 App，提供人像精修、智能抠图、滤镜调色、智能拼图等核心功能。\nApp 主色调为活力橙色，界面包含修图、灵感、我的三个底部标签页。\n\n二、人像精修\n1. 进入修图页选择一张照片后，点击底部工具栏的\"人像\"按钮。\n2. 可使用磨皮、瘦脸、大眼、美白等功能，拖动滑块调节强度，取值 0-100。\n3. 建议磨皮强度不超过 60，避免皮肤失去质感。\n\n三、智能抠图\n1. 选择照片后点击\"抠图\"功能，App 会自动识别主体。\n2. 支持手动涂抹补充选区，或使用橡皮擦除多余部分。\n3. 抠图完成后可以更换背景，内置纯色、渐变与风景三类背景素材。\n\n四、滤镜调色\n1. 底部\"滤镜\"页签提供美食、风景、人像、胶片等 6 大类共 48 款滤镜。\n2. 点击\"调色\"可手动调节亮度、对比度、饱和度、色温、锐化 5 个参数。\n3. 滤镜可叠加使用，长按滤镜图标可对比原图效果。\n\n五、智能拼图\n1. 最多支持 9 张照片拼图，提供模板拼图、自由拼图、拼接长图三种模式。\n2.','{\"48\":1,\"60\":1,\"100\":1,\"醒图\":3,\"使用\":4,\"用说\":1,\"说明\":1,\"测试\":1,\"试知\":1,\"知识\":1,\"识文\":1,\"文档\":1,\"一\":1,\"关于\":1,\"于醒\":1,\"图是\":1,\"是一\":1,\"一款\":1,\"款图\":1,\"图片\":1,\"片编\":1,\"编辑\":1,\"辑类\":1,\"类手\":1,\"手机\":1,\"提供\":3,\"供人\":1,\"人像\":4,\"像精\":2,\"精修\":2,\"智能\":4,\"能抠\":2,\"抠图\":4,\"滤镜\":6,\"镜调\":2,\"调色\":3,\"能拼\":2,\"拼图\":5,\"图等\":1,\"等核\":1,\"核心\":1,\"心功\":1,\"功能\":3,\"主色\":1,\"色调\":1,\"调为\":1,\"为活\":1,\"活力\":1,\"力橙\":1,\"橙色\":1,\"界面\":1,\"面包\":1,\"包含\":1,\"含修\":1,\"修图\":2,\"灵感\":1,\"我的\":1,\"的三\":1,\"三个\":1,\"个底\":1,\"底部\":3,\"部标\":1,\"标签\":1,\"签页\":1,\"二\":1,\"进入\":1,\"入修\":1,\"图页\":1,\"页选\":1,\"选择\":2,\"择一\":1,\"一张\":1,\"张照\":2,\"照片\":3,\"片后\":2,\"点击\":3,\"击底\":1,\"部工\":1,\"工具\":1,\"具栏\":1,\"栏的\":1,\"按钮\":1,\"可使\":1,\"用磨\":1,\"磨皮\":2,\"瘦脸\":1,\"大眼\":1,\"美白\":1,\"白等\":1,\"等功\":1,\"拖动\":1,\"动滑\":1,\"滑块\":1,\"块调\":1,\"调节\":2,\"节强\":1,\"强度\":2,\"取值\":1,\"建议\":1,\"议磨\":1,\"皮强\":1,\"度不\":1,\"不超\":1,\"超过\":1,\"避免\":1,\"免皮\":1,\"皮肤\":1,\"肤失\":1,\"失去\":1,\"去质\":1,\"质感\":1,\"三\":1,\"择照\":1,\"后点\":1,\"会自\":1,\"自动\":1,\"动识\":1,\"识别\":1,\"别主\":1,\"主体\":1,\"支持\":2,\"持手\":1,\"手动\":2,\"动涂\":1,\"涂抹\":1,\"抹补\":1,\"补充\":1,\"充选\":1,\"选区\":1,\"或使\":1,\"用橡\":1,\"橡皮\":1,\"皮擦\":1,\"擦除\":1,\"除多\":1,\"多余\":1,\"余部\":1,\"部分\":1,\"图完\":1,\"完成\":1,\"成后\":1,\"后可\":1,\"可以\":1,\"以更\":1,\"更换\":1,\"换背\":1,\"背景\":2,\"内置\":1,\"置纯\":1,\"纯色\":1,\"渐变\":1,\"变与\":1,\"与风\":1,\"风景\":2,\"景三\":1,\"三类\":1,\"类背\":1,\"景素\":1,\"素材\":1,\"四\":1,\"页签\":1,\"签提\":1,\"供美\":1,\"美食\":1,\"胶片\":1,\"片等\":1,\"大类\":1,\"类共\":1,\"款滤\":1,\"可手\":1,\"动调\":1,\"节亮\":1,\"亮度\":1,\"对比\":2,\"比度\":1,\"饱和\":1,\"和度\":1,\"色温\":1,\"锐化\":1,\"个参\":1,\"参数\":1,\"镜可\":1,\"可叠\":1,\"叠加\":1,\"加使\":1,\"长按\":1,\"按滤\":1,\"镜图\":1,\"图标\":1,\"标可\":1,\"可对\":1,\"比原\":1,\"原图\":1,\"图效\":1,\"效果\":1,\"五\":1,\"最多\":1,\"多支\":1,\"片拼\":1,\"供模\":1,\"模板\":1,\"板拼\":1,\"自由\":1,\"由拼\":1,\"拼接\":1,\"接长\":1,\"长图\":1,\"图三\":1,\"三种\":1,\"种模\":1,\"模式\":1,\"app\":4}','2026-12-06 11:40:50'),(4,2,1,'个参数。\n3. 滤镜可叠加使用，长按滤镜图标可对比原图效果。\n\n五、智能拼图\n1. 最多支持 9 张照片拼图，提供模板拼图、自由拼图、拼接长图三种模式。\n2. 模板拼图内置 30 种版式，自由拼图支持手动调整每张照片的位置与大小。\n\n六、会员与隐私\n1. 部分高级滤镜与素材需要开通会员，会员每月 18 元，可随时取消。\n2. 所有照片默认仅保存在本地，不会自动上传云端。\n3. 用户可以在\"我的-设置-隐私中心\"申请导出或删除全部数据。\n\n七、常见问题\n1. 导出照片模糊怎么办？请在导出设置中选择\"高清画质\"，会员可导出 4K。\n2. 为什么找不到某款滤镜？部分滤镜已下架或调整为会员专享，可在滤镜页搜索。\n3. App 闪退怎么办？请升级到最新版本，或清理手机内存后重试。','{\"18\":1,\"30\":1,\"个参\":1,\"参数\":1,\"滤镜\":6,\"镜可\":1,\"可叠\":1,\"叠加\":1,\"加使\":1,\"使用\":1,\"长按\":1,\"按滤\":1,\"镜图\":1,\"图标\":1,\"标可\":1,\"可对\":1,\"对比\":1,\"比原\":1,\"原图\":1,\"图效\":1,\"效果\":1,\"五\":1,\"智能\":1,\"能拼\":1,\"拼图\":6,\"最多\":1,\"多支\":1,\"支持\":2,\"张照\":2,\"照片\":4,\"片拼\":1,\"提供\":1,\"供模\":1,\"模板\":2,\"板拼\":2,\"自由\":2,\"由拼\":2,\"拼接\":1,\"接长\":1,\"长图\":1,\"图三\":1,\"三种\":1,\"种模\":1,\"模式\":1,\"图内\":1,\"内置\":1,\"种版\":1,\"版式\":1,\"图支\":1,\"持手\":1,\"手动\":1,\"动调\":1,\"调整\":2,\"整每\":1,\"每张\":1,\"片的\":1,\"的位\":1,\"位置\":1,\"置与\":1,\"与大\":1,\"大小\":1,\"六\":1,\"会员\":5,\"员与\":1,\"与隐\":1,\"隐私\":2,\"部分\":2,\"分高\":1,\"高级\":1,\"级滤\":1,\"镜与\":1,\"与素\":1,\"素材\":1,\"材需\":1,\"需要\":1,\"要开\":1,\"开通\":1,\"通会\":1,\"员每\":1,\"每月\":1,\"元\":1,\"可随\":1,\"随时\":1,\"时取\":1,\"取消\":1,\"所有\":1,\"有照\":1,\"片默\":1,\"默认\":1,\"认仅\":1,\"仅保\":1,\"保存\":1,\"存在\":1,\"在本\":1,\"本地\":1,\"不会\":1,\"会自\":1,\"自动\":1,\"动上\":1,\"上传\":1,\"传云\":1,\"云端\":1,\"用户\":1,\"户可\":1,\"可以\":1,\"以在\":1,\"我的\":1,\"设置\":2,\"私中\":1,\"中心\":1,\"申请\":1,\"请导\":1,\"导出\":4,\"出或\":1,\"或删\":1,\"删除\":1,\"除全\":1,\"全部\":1,\"部数\":1,\"数据\":1,\"七\":1,\"常见\":1,\"见问\":1,\"问题\":1,\"出照\":1,\"片模\":1,\"模糊\":1,\"糊怎\":1,\"怎么\":2,\"么办\":2,\"请在\":1,\"在导\":1,\"出设\":1,\"置中\":1,\"中选\":1,\"选择\":1,\"高清\":1,\"清画\":1,\"画质\":1,\"员可\":1,\"可导\":1,\"为什\":1,\"什么\":1,\"么找\":1,\"找不\":1,\"不到\":1,\"到某\":1,\"某款\":1,\"款滤\":1,\"分滤\":1,\"镜已\":1,\"已下\":1,\"下架\":1,\"架或\":1,\"或调\":1,\"整为\":1,\"为会\":1,\"员专\":1,\"专享\":1,\"可在\":1,\"在滤\":1,\"镜页\":1,\"页搜\":1,\"搜索\":1,\"闪退\":1,\"退怎\":1,\"请升\":1,\"升级\":1,\"级到\":1,\"到最\":1,\"最新\":1,\"新版\":1,\"版本\":1,\"或清\":1,\"清理\":1,\"理手\":1,\"手机\":1,\"机内\":1,\"内存\":1,\"存后\":1,\"后重\":1,\"重试\":1,\"4k\":1,\"app\":1}','2026-12-06 11:40:50');
-/*!40000 ALTER TABLE `kb_chunks` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `kb_documents`
---
-
-DROP TABLE IF EXISTS `kb_documents`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `kb_documents` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `filename` varchar(255) NOT NULL COMMENT '原始文件名',
-  `filetype` varchar(20) NOT NULL COMMENT 'txt/md/pdf',
-  `size` int NOT NULL DEFAULT '0' COMMENT '字节数',
-  `chunk_count` int NOT NULL DEFAULT '0' COMMENT '切分片段数',
-  `status` varchar(20) NOT NULL DEFAULT 'parsed' COMMENT 'parsing/parsed/failed',
-  `saved_path` varchar(255) DEFAULT NULL COMMENT '磁盘存储文件名',
-  `error` text,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='知识库文档表';
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `kb_documents`
---
-
-LOCK TABLES `kb_documents` WRITE;
-/*!40000 ALTER TABLE `kb_documents` DISABLE KEYS */;
-INSERT INTO `kb_documents` VALUES (2,'xingtu-guide.txt','txt',1890,2,'parsed','1796528450619-vpcbed.txt',NULL,'2026-12-06 11:40:50');
-/*!40000 ALTER TABLE `kb_documents` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `shi_articles`
 --
 
@@ -194,6 +80,60 @@ INSERT INTO `shi_categories` VALUES (1,'滤镜',1),(2,'人像',2),(3,'特效',3)
 UNLOCK TABLES;
 
 --
+-- Table structure for table `shi_chat_messages`
+--
+
+DROP TABLE IF EXISTS `shi_chat_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `shi_chat_messages` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `session_id` varchar(64) NOT NULL COMMENT '所属会话 id',
+  `role` enum('user','assistant') NOT NULL COMMENT '消息角色',
+  `content` mediumtext NOT NULL COMMENT '消息内容',
+  `sources_json` text COMMENT '引用来源 JSON（assistant 专用）',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_session` (`session_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='消息表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `shi_chat_messages`
+--
+
+LOCK TABLES `shi_chat_messages` WRITE;
+/*!40000 ALTER TABLE `shi_chat_messages` DISABLE KEYS */;
+INSERT INTO `shi_chat_messages` VALUES (1,'test-001','user','你好，你是谁？',NULL,'2026-12-06 11:36:42'),(2,'test-001','assistant','你好，我是 **hh**，醒图 App 的智能客服。  \n\n我可以帮你解答醒图 App 的使用问题，比如：\n\n- 人像精修、智能抠图、滤镜调色  \n- 智能拼图、模板中心  \n- 功能规则与操作建议  \n\n有什么醒图相关的问题，都可以问我～','[]','2026-12-06 11:37:13'),(3,'test-002','user','醒图会员多少钱一个月？能随时取消吗？',NULL,'2026-12-06 11:40:58'),(4,'test-002','user','醒图会员多少钱一个月？能随时取消吗？',NULL,'2026-12-06 11:41:28'),(5,'test-002','assistant','- 醒图会员每月 **18 元**。\n- 支持 **随时取消**，开通后可按需关闭，不会产生额外绑定问题。\n\n来源：《xingtu-guide.txt》(#1 六-1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.181},{\"filename\":\"xingtu-guide.txt\",\"seq\":0,\"score\":0.0589}]','2026-12-06 11:41:29'),(6,'hh-mxbarl2x-9wxk78','user','醒图会员多少钱一个月？',NULL,'2026-12-06 11:43:58'),(7,'hh-mxbarl2x-9wxk78','assistant','醒图会员每月 **18元**，可以随时取消～ 😊\n\n来源：xingtu-guide.txt(片段1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.1331},{\"filename\":\"xingtu-guide.txt\",\"seq\":0,\"score\":0.0931}]','2026-12-06 11:44:03'),(8,'hh-mxbaypsd-bwdjwu','user','醒图会员一个月多少钱',NULL,'2026-12-06 11:49:31'),(9,'hh-mxbaypsd-bwdjwu','assistant','醒图会员是 **18 元/月**，开通后可使用部分高级滤镜和素材，且 **可随时取消**。\n\n来源：《xingtu-guide.txt》(片段1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.1331},{\"filename\":\"xingtu-guide.txt\",\"seq\":0,\"score\":0.0931}]','2026-12-06 11:49:32'),(10,'s-rename-test','user','会员多少钱一个月？',NULL,'2026-12-08 14:40:22'),(11,'s-rename-test','assistant','醒图会员每月 **18 元**，可随时取消。\n\n来源：xingtu-guide.txt(片段1)','[{\"filename\":\"xingtu-guide.txt\",\"seq\":1,\"score\":0.1883}]','2026-12-08 14:40:24');
+/*!40000 ALTER TABLE `shi_chat_messages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `shi_chat_sessions`
+--
+
+DROP TABLE IF EXISTS `shi_chat_sessions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `shi_chat_sessions` (
+  `id` varchar(64) NOT NULL COMMENT '前端生成的会话 id',
+  `title` varchar(128) NOT NULL DEFAULT '新会话',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='会话表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `shi_chat_sessions`
+--
+
+LOCK TABLES `shi_chat_sessions` WRITE;
+/*!40000 ALTER TABLE `shi_chat_sessions` DISABLE KEYS */;
+INSERT INTO `shi_chat_sessions` VALUES ('hh-mxbarl2x-9wxk78','醒图会员多少钱一个月？','2026-12-06 11:43:58'),('hh-mxbaypsd-bwdjwu','醒图会员一个月多少钱','2026-12-06 11:49:31'),('s-rename-test','会员多少钱一个月？','2026-12-08 14:40:22'),('test-001','你好，你是谁？','2026-12-06 11:36:42'),('test-002','醒图会员多少钱一个月？能随时取消吗？','2026-12-06 11:40:58');
+/*!40000 ALTER TABLE `shi_chat_sessions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `shi_feed`
 --
 
@@ -245,6 +185,66 @@ LOCK TABLES `shi_filters` WRITE;
 /*!40000 ALTER TABLE `shi_filters` DISABLE KEYS */;
 INSERT INTO `shi_filters` VALUES ('cream','奶油','brightness(1.1) saturate(.85)'),('cyber','赛博','hue-rotate(280deg) saturate(1.6)'),('film','胶片','sepia(.4) saturate(1.2)'),('fresh','清新','saturate(1.3) hue-rotate(8deg)'),('none','原图',''),('oil','油画','contrast(1.25) saturate(1.35)');
 /*!40000 ALTER TABLE `shi_filters` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `shi_kb_chunks`
+--
+
+DROP TABLE IF EXISTS `shi_kb_chunks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `shi_kb_chunks` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `doc_id` int NOT NULL COMMENT '所属文档 id',
+  `seq` int NOT NULL DEFAULT '0' COMMENT '片段序号',
+  `content` mediumtext NOT NULL COMMENT '片段原文',
+  `tokens_json` mediumtext NOT NULL COMMENT '向量化结果（词频 JSON）',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_doc` (`doc_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='知识库片段与向量表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `shi_kb_chunks`
+--
+
+LOCK TABLES `shi_kb_chunks` WRITE;
+/*!40000 ALTER TABLE `shi_kb_chunks` DISABLE KEYS */;
+INSERT INTO `shi_kb_chunks` VALUES (3,2,0,'醒图 App 使用说明（测试知识文档）\n\n一、关于醒图\n醒图是一款图片编辑类手机 App，提供人像精修、智能抠图、滤镜调色、智能拼图等核心功能。\nApp 主色调为活力橙色，界面包含修图、灵感、我的三个底部标签页。\n\n二、人像精修\n1. 进入修图页选择一张照片后，点击底部工具栏的\"人像\"按钮。\n2. 可使用磨皮、瘦脸、大眼、美白等功能，拖动滑块调节强度，取值 0-100。\n3. 建议磨皮强度不超过 60，避免皮肤失去质感。\n\n三、智能抠图\n1. 选择照片后点击\"抠图\"功能，App 会自动识别主体。\n2. 支持手动涂抹补充选区，或使用橡皮擦除多余部分。\n3. 抠图完成后可以更换背景，内置纯色、渐变与风景三类背景素材。\n\n四、滤镜调色\n1. 底部\"滤镜\"页签提供美食、风景、人像、胶片等 6 大类共 48 款滤镜。\n2. 点击\"调色\"可手动调节亮度、对比度、饱和度、色温、锐化 5 个参数。\n3. 滤镜可叠加使用，长按滤镜图标可对比原图效果。\n\n五、智能拼图\n1. 最多支持 9 张照片拼图，提供模板拼图、自由拼图、拼接长图三种模式。\n2.','{\"48\":1,\"60\":1,\"100\":1,\"醒图\":3,\"使用\":4,\"用说\":1,\"说明\":1,\"测试\":1,\"试知\":1,\"知识\":1,\"识文\":1,\"文档\":1,\"一\":1,\"关于\":1,\"于醒\":1,\"图是\":1,\"是一\":1,\"一款\":1,\"款图\":1,\"图片\":1,\"片编\":1,\"编辑\":1,\"辑类\":1,\"类手\":1,\"手机\":1,\"提供\":3,\"供人\":1,\"人像\":4,\"像精\":2,\"精修\":2,\"智能\":4,\"能抠\":2,\"抠图\":4,\"滤镜\":6,\"镜调\":2,\"调色\":3,\"能拼\":2,\"拼图\":5,\"图等\":1,\"等核\":1,\"核心\":1,\"心功\":1,\"功能\":3,\"主色\":1,\"色调\":1,\"调为\":1,\"为活\":1,\"活力\":1,\"力橙\":1,\"橙色\":1,\"界面\":1,\"面包\":1,\"包含\":1,\"含修\":1,\"修图\":2,\"灵感\":1,\"我的\":1,\"的三\":1,\"三个\":1,\"个底\":1,\"底部\":3,\"部标\":1,\"标签\":1,\"签页\":1,\"二\":1,\"进入\":1,\"入修\":1,\"图页\":1,\"页选\":1,\"选择\":2,\"择一\":1,\"一张\":1,\"张照\":2,\"照片\":3,\"片后\":2,\"点击\":3,\"击底\":1,\"部工\":1,\"工具\":1,\"具栏\":1,\"栏的\":1,\"按钮\":1,\"可使\":1,\"用磨\":1,\"磨皮\":2,\"瘦脸\":1,\"大眼\":1,\"美白\":1,\"白等\":1,\"等功\":1,\"拖动\":1,\"动滑\":1,\"滑块\":1,\"块调\":1,\"调节\":2,\"节强\":1,\"强度\":2,\"取值\":1,\"建议\":1,\"议磨\":1,\"皮强\":1,\"度不\":1,\"不超\":1,\"超过\":1,\"避免\":1,\"免皮\":1,\"皮肤\":1,\"肤失\":1,\"失去\":1,\"去质\":1,\"质感\":1,\"三\":1,\"择照\":1,\"后点\":1,\"会自\":1,\"自动\":1,\"动识\":1,\"识别\":1,\"别主\":1,\"主体\":1,\"支持\":2,\"持手\":1,\"手动\":2,\"动涂\":1,\"涂抹\":1,\"抹补\":1,\"补充\":1,\"充选\":1,\"选区\":1,\"或使\":1,\"用橡\":1,\"橡皮\":1,\"皮擦\":1,\"擦除\":1,\"除多\":1,\"多余\":1,\"余部\":1,\"部分\":1,\"图完\":1,\"完成\":1,\"成后\":1,\"后可\":1,\"可以\":1,\"以更\":1,\"更换\":1,\"换背\":1,\"背景\":2,\"内置\":1,\"置纯\":1,\"纯色\":1,\"渐变\":1,\"变与\":1,\"与风\":1,\"风景\":2,\"景三\":1,\"三类\":1,\"类背\":1,\"景素\":1,\"素材\":1,\"四\":1,\"页签\":1,\"签提\":1,\"供美\":1,\"美食\":1,\"胶片\":1,\"片等\":1,\"大类\":1,\"类共\":1,\"款滤\":1,\"可手\":1,\"动调\":1,\"节亮\":1,\"亮度\":1,\"对比\":2,\"比度\":1,\"饱和\":1,\"和度\":1,\"色温\":1,\"锐化\":1,\"个参\":1,\"参数\":1,\"镜可\":1,\"可叠\":1,\"叠加\":1,\"加使\":1,\"长按\":1,\"按滤\":1,\"镜图\":1,\"图标\":1,\"标可\":1,\"可对\":1,\"比原\":1,\"原图\":1,\"图效\":1,\"效果\":1,\"五\":1,\"最多\":1,\"多支\":1,\"片拼\":1,\"供模\":1,\"模板\":1,\"板拼\":1,\"自由\":1,\"由拼\":1,\"拼接\":1,\"接长\":1,\"长图\":1,\"图三\":1,\"三种\":1,\"种模\":1,\"模式\":1,\"app\":4}','2026-12-06 11:40:50'),(4,2,1,'个参数。\n3. 滤镜可叠加使用，长按滤镜图标可对比原图效果。\n\n五、智能拼图\n1. 最多支持 9 张照片拼图，提供模板拼图、自由拼图、拼接长图三种模式。\n2. 模板拼图内置 30 种版式，自由拼图支持手动调整每张照片的位置与大小。\n\n六、会员与隐私\n1. 部分高级滤镜与素材需要开通会员，会员每月 18 元，可随时取消。\n2. 所有照片默认仅保存在本地，不会自动上传云端。\n3. 用户可以在\"我的-设置-隐私中心\"申请导出或删除全部数据。\n\n七、常见问题\n1. 导出照片模糊怎么办？请在导出设置中选择\"高清画质\"，会员可导出 4K。\n2. 为什么找不到某款滤镜？部分滤镜已下架或调整为会员专享，可在滤镜页搜索。\n3. App 闪退怎么办？请升级到最新版本，或清理手机内存后重试。','{\"18\":1,\"30\":1,\"个参\":1,\"参数\":1,\"滤镜\":6,\"镜可\":1,\"可叠\":1,\"叠加\":1,\"加使\":1,\"使用\":1,\"长按\":1,\"按滤\":1,\"镜图\":1,\"图标\":1,\"标可\":1,\"可对\":1,\"对比\":1,\"比原\":1,\"原图\":1,\"图效\":1,\"效果\":1,\"五\":1,\"智能\":1,\"能拼\":1,\"拼图\":6,\"最多\":1,\"多支\":1,\"支持\":2,\"张照\":2,\"照片\":4,\"片拼\":1,\"提供\":1,\"供模\":1,\"模板\":2,\"板拼\":2,\"自由\":2,\"由拼\":2,\"拼接\":1,\"接长\":1,\"长图\":1,\"图三\":1,\"三种\":1,\"种模\":1,\"模式\":1,\"图内\":1,\"内置\":1,\"种版\":1,\"版式\":1,\"图支\":1,\"持手\":1,\"手动\":1,\"动调\":1,\"调整\":2,\"整每\":1,\"每张\":1,\"片的\":1,\"的位\":1,\"位置\":1,\"置与\":1,\"与大\":1,\"大小\":1,\"六\":1,\"会员\":5,\"员与\":1,\"与隐\":1,\"隐私\":2,\"部分\":2,\"分高\":1,\"高级\":1,\"级滤\":1,\"镜与\":1,\"与素\":1,\"素材\":1,\"材需\":1,\"需要\":1,\"要开\":1,\"开通\":1,\"通会\":1,\"员每\":1,\"每月\":1,\"元\":1,\"可随\":1,\"随时\":1,\"时取\":1,\"取消\":1,\"所有\":1,\"有照\":1,\"片默\":1,\"默认\":1,\"认仅\":1,\"仅保\":1,\"保存\":1,\"存在\":1,\"在本\":1,\"本地\":1,\"不会\":1,\"会自\":1,\"自动\":1,\"动上\":1,\"上传\":1,\"传云\":1,\"云端\":1,\"用户\":1,\"户可\":1,\"可以\":1,\"以在\":1,\"我的\":1,\"设置\":2,\"私中\":1,\"中心\":1,\"申请\":1,\"请导\":1,\"导出\":4,\"出或\":1,\"或删\":1,\"删除\":1,\"除全\":1,\"全部\":1,\"部数\":1,\"数据\":1,\"七\":1,\"常见\":1,\"见问\":1,\"问题\":1,\"出照\":1,\"片模\":1,\"模糊\":1,\"糊怎\":1,\"怎么\":2,\"么办\":2,\"请在\":1,\"在导\":1,\"出设\":1,\"置中\":1,\"中选\":1,\"选择\":1,\"高清\":1,\"清画\":1,\"画质\":1,\"员可\":1,\"可导\":1,\"为什\":1,\"什么\":1,\"么找\":1,\"找不\":1,\"不到\":1,\"到某\":1,\"某款\":1,\"款滤\":1,\"分滤\":1,\"镜已\":1,\"已下\":1,\"下架\":1,\"架或\":1,\"或调\":1,\"整为\":1,\"为会\":1,\"员专\":1,\"专享\":1,\"可在\":1,\"在滤\":1,\"镜页\":1,\"页搜\":1,\"搜索\":1,\"闪退\":1,\"退怎\":1,\"请升\":1,\"升级\":1,\"级到\":1,\"到最\":1,\"最新\":1,\"新版\":1,\"版本\":1,\"或清\":1,\"清理\":1,\"理手\":1,\"手机\":1,\"机内\":1,\"内存\":1,\"存后\":1,\"后重\":1,\"重试\":1,\"4k\":1,\"app\":1}','2026-12-06 11:40:50');
+/*!40000 ALTER TABLE `shi_kb_chunks` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `shi_kb_documents`
+--
+
+DROP TABLE IF EXISTS `shi_kb_documents`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `shi_kb_documents` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `filename` varchar(255) NOT NULL COMMENT '原始文件名',
+  `filetype` varchar(20) NOT NULL COMMENT 'txt/md/pdf',
+  `size` int NOT NULL DEFAULT '0' COMMENT '字节数',
+  `chunk_count` int NOT NULL DEFAULT '0' COMMENT '切分片段数',
+  `status` varchar(20) NOT NULL DEFAULT 'parsed' COMMENT 'parsing/parsed/failed',
+  `saved_path` varchar(255) DEFAULT NULL COMMENT '磁盘存储文件名',
+  `error` text,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='知识库文档表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `shi_kb_documents`
+--
+
+LOCK TABLES `shi_kb_documents` WRITE;
+/*!40000 ALTER TABLE `shi_kb_documents` DISABLE KEYS */;
+INSERT INTO `shi_kb_documents` VALUES (2,'xingtu-guide.txt','txt',1890,2,'parsed','1796528450619-vpcbed.txt',NULL,'2026-12-06 11:40:50');
+/*!40000 ALTER TABLE `shi_kb_documents` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -400,4 +400,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08 14:38:56
+-- Dump completed on 2026-12-08 14:40:32
