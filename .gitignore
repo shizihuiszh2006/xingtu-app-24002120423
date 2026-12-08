@@ -1,0 +1,14 @@
+# 根目录 .gitignore（学号 24002120423 石子卉）
+# 依赖与密钥（backend/.env、uploads 已在 backend/.gitignore 二次拦截）
+node_modules/
+backend/.env
+backend/uploads/
+
+# 编辑器与本机产物
+.screenshots/
+.trae-html-share-packages/
+.vscode/
+.trae/
+*.log
+Thumbs.db
+.DS_Store
