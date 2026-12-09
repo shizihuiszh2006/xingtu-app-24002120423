@@ -54,6 +54,22 @@
   }
   .shi_modal_form input:focus, .shi_modal_form textarea:focus { border-color:#ff6b35; }
   .shi_modal_form textarea { min-height:64px; resize:vertical; }
+  /* ---- PC 宽屏适配（仅后台管理页；<761px 手机端样式不变） ---- */
+  @media (min-width: 761px) {
+    #shi_app { max-width: 1100px; margin: 0 auto; box-shadow: 0 0 46px rgba(17,20,28,.12); }
+    #shi_mgr_wrap { max-width: 1044px; margin: 0 auto; padding: 0 16px; }
+    main.shi_page_body_nofab {
+      max-width: 1044px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      padding-left: 16px; padding-right: 16px;
+    }
+    main.shi_page_body_nofab > div:first-child { grid-column: 1 / -1; }
+    .shi_admin_seg { grid-column: 1 / -1; margin: 0; }
+    .shi_stat_grid { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+    .shi_page_body_nofab .shi_panel { margin: 0; }
+    .shi_table { min-width: 100%; }
+    .shi_modal_box { max-width: 520px; }
+  }
 </style>
 </head>
 <body>
