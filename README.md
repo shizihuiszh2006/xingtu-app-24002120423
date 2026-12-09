@@ -3,7 +3,7 @@
 > 学号：**24002120423**　　姓名：**石子卉**
 > 选题原型：醒图 App（图片编辑类手机 App）　　模仿形式：**手机版 App 界面**
 > 代码仓库：<https://github.com/shizihuiszh2006/xingtu-app-24002120423>（公开）
-> 备份仓库：<https://gitee.com/shi-zihui01/xingtu-app-24002120423>（私有）
+> 备份仓库：<https://gitee.com/neusoft_wangyao_jsj/web-project-shizihui>
 
 ---
 
