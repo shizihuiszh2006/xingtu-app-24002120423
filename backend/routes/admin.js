@@ -1,5 +1,5 @@
-// routes/admin.js ------ 后台管理接口（3 个实体 × 列表/新增/编辑/删除，全部需登录，未登录返回 401）
-// 学号：24002120423  姓名：石子卉
+﻿// routes/admin.js ------ 后台管理接口（3 个实体 × 列表/新增/编辑/删除，全部需登录，未登录返回 401）
+// 学号：24002120423  姓名：石子卉  时间：2026-12-05 ~ 2026-12-09
 // 实体：模板(shi_templates) / 我的作品(shi_works) / 教程资讯(shi_articles)
 const express = require('express');
 const { pool } = require('../db');

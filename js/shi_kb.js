@@ -1,6 +1,7 @@
-/**
+﻿/**
  * shi_kb.js ------ 知识库管理页逻辑：上传 / 列表 / 删除
  * 调用后端接口：POST /api/kb/upload、GET /api/kb/documents、DELETE /api/kb/documents/:id
+ * 姓名：石子卉  学号：24002120423  时间：2026-12-05 ~ 2026-12-09
  */
 (function () {
   'use strict';

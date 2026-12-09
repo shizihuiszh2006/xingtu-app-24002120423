@@ -1,5 +1,5 @@
-// routes/user.js ------ 用户注册 / 登录 / 登录态保持（token）/ 资料修改
-// 学号：24002120423  姓名：石子卉
+﻿// routes/user.js ------ 用户注册 / 登录 / 登录态保持（token）/ 资料修改
+// 学号：24002120423  姓名：石子卉  时间：2026-12-05 ~ 2026-12-09
 // 安全设计：密码不存明文 —— 每用户随机 16 字节盐 + SHA-256 哈希；
 // 登录成功签发 48 位随机 token（存 shi_tokens，7 天过期），前端携带 Authorization: Bearer 访问受保护接口。
 const express = require('express');

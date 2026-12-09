@@ -1,4 +1,5 @@
 ﻿// routes/ai.js ------ /api/ai/chat 检索增强问答（RAG），支持 SSE 流式输出
+// 姓名：石子卉  学号：24002120423  时间：2026-12-05 ~ 2026-12-09
 // 流程：用户提问 -> 知识库向量检索 Top-K 片段 -> 拼装提示词 -> 七牛云 LLM 生成 -> 回复 + 引用来源
 const express = require('express');
 const { pool } = require('../db');

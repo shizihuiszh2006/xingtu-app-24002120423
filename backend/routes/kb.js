@@ -1,4 +1,5 @@
 ﻿// routes/kb.js ------ 知识库文件上传 / 文档列表 / 删除（RAG 选题必做模块）
+// 姓名：石子卉  学号：24002120423  时间：2026-12-05 ~ 2026-12-09
 const express = require('express');
 const multer = require('multer');
 const fs = require('fs');

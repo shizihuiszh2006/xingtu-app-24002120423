@@ -1,5 +1,5 @@
-// routes/data.js ------ 主业务数据接口（RESTful，统一响应 {code,msg,data}）
-// 学号：24002120423  姓名：石子卉
+﻿// routes/data.js ------ 主业务数据接口（RESTful，统一响应 {code,msg,data}）
+// 学号：24002120423  姓名：石子卉  时间：2026-12-05 ~ 2026-12-09
 // 路径 A（真实后端 + MySQL）：列表 / 详情 / 搜索 / 分类 / 统计
 const express = require('express');
 const { pool } = require('../db');

@@ -1,4 +1,4 @@
-﻿// db.js ------ MySQL 连接池与初始化建库建表（学号 24002120423）
+﻿// db.js ------ MySQL 连接池与初始化建库建表（学号 24002120423  时间：2026-12-05 ~ 2026-12-09）
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
