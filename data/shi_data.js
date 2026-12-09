@@ -1,13 +1,13 @@
 /**
  * 醒图 App 手机版仿站 —— 数据接口层（路径 A：真实后端 + MySQL）
  * 学号：24002120423  姓名：石子卉
- * 说明：所有数据通过 Express 中间层（http://localhost:8325）访问 MySQL 数据库，
+ * 说明：所有数据通过 Express 中间层（http://localhost:8423）访问 MySQL 数据库，
  *       统一响应 {code,msg,data}；本文件只做 HTTP 封装与字段适配，不再内置任何数据。
  */
 (function (global) {
   'use strict';
 
-  var API = global.SHI_LLM_API_BASE || ''; // 同域部署留空（Express 8325 托管）
+  var API = global.SHI_LLM_API_BASE || ''; // 同域部署留空（Express 8423 托管）
 
   /**
    * request —— 统一请求封装：拼接参数、校验响应格式、统一错误

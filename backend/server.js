@@ -1,4 +1,4 @@
-// server.js ------ Express 中间层入口（端口 8325，学号后三位）
+// server.js ------ Express 中间层入口（端口 8423，学号后三位）
 // 职责：API Key 保管、请求转发、跨域处理、统一响应、请求日志、托管前端静态页面
 require('dotenv').config();
 const express = require('express');
@@ -31,7 +31,7 @@ app.use(express.static(require('path').join(__dirname, '..')));
 // 统一 404
 app.use((req, res) => res.json({ code: 404, msg: '接口不存在: ' + req.path, data: null }));
 
-const PORT = Number(process.env.PORT || 8325);
+const PORT = Number(process.env.PORT || 8423);
 init()
   .then(() => initBizTables())
   .then(() => seed()) // 种子数据（幂等：仅空表插入）

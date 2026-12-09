@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var API_BASE = window.SHI_LLM_API_BASE || ''; // 同域部署留空（Express 8325 托管）
+  var API_BASE = window.SHI_LLM_API_BASE || ''; // 同域部署留空（Express 8423 托管）
   var dropEl = document.getElementById('kb_drop');
   var fileEl = document.getElementById('kb_file');
   var progEl = document.getElementById('kb_progress');
@@ -61,7 +61,7 @@
       })
       .catch(function (e) {
         emptyEl.classList.remove('kb_hidden');
-        emptyEl.innerHTML = '加载失败：' + e.message + '<br><small>请确认后端服务已启动（http://localhost:8325）</small>';
+        emptyEl.innerHTML = '加载失败：' + e.message + '<br><small>请确认后端服务已启动（http://localhost:8423）</small>';
         console.error('[kb] 列表加载失败', e);
       });
   }

@@ -1,12 +1,12 @@
 /**
  * shi_hh.js ------ 智能客服悬浮球 hh（可拖动圆形悬浮球 + RAG 知识库问答面板）
- * 依赖后端：http://localhost:8325 提供的 /api/ai/chat 接口（Express 中间层代理七牛云大模型）
+ * 依赖后端：http://localhost:8423 提供的 /api/ai/chat 接口（Express 中间层代理七牛云大模型）
  * 悬浮球位置记忆在 localStorage，拖动后刷新仍保持原位。
  */
 (function () {
   'use strict';
 
-  var API_BASE = window.SHI_LLM_API_BASE || ''; // 同域部署留空即可（Express 8325 托管）
+  var API_BASE = window.SHI_LLM_API_BASE || ''; // 同域部署留空即可（Express 8423 托管）
   var LS_POS = 'hh_ball_pos_v1';
   var LS_SESSION = 'hh_session_id_v1';
 
@@ -224,7 +224,7 @@
         return pump();
       })
       .catch(function (e) {
-        bubble.innerHTML = '网络异常，请确认后端服务已启动（http://localhost:8325）：<br><code>' + esc(e.message) + '</code>';
+        bubble.innerHTML = '网络异常，请确认后端服务已启动（http://localhost:8423）：<br><code>' + esc(e.message) + '</code>';
         sending = false;
         sendEl.disabled = false;
         console.error('[hh] 请求失败', e);

@@ -175,7 +175,7 @@ docs: 补充README项目说明文档
 | 层次 | 技术实现 |
 | --- | --- |
 | 表现层 | 原生 HTML/CSS/JS：悬浮球 `css/shi_hh.css` + `js/shi_hh.js`，知识库页 `css/shi_kb.css` + `js/shi_kb.js` |
-| 中间层 | Node.js + Express（端口 **8325**，学号后三位），API Key 仅存服务端 `.env`，统一响应 `{code,msg,data}` |
+| 中间层 | Node.js + Express（端口 **8423**，学号后三位），API Key 仅存服务端 `.env`，统一响应 `{code,msg,data}` |
 | 模型服务层 | 七牛云 AI 大模型推理（OpenAI 兼容 `https://api.qnaigc.com/v1`，模型 `qiniu/conatus-free`，限流时自动降级备用模型） |
 | 数据层 | MySQL 8.0（`shi_llm_kb` 库：kb_documents / kb_chunks / chat_sessions / chat_messages） |
 
@@ -189,15 +189,15 @@ docs: 补充README项目说明文档
 cd backend
 npm install
 
-# 2. 配置 backend/.env（LLM_API_KEY / LLM_BASE_URL / LLM_MODEL / DB_* / PORT=8325）
+# 2. 配置 backend/.env（LLM_API_KEY / LLM_BASE_URL / LLM_MODEL / DB_* / PORT=8423）
 
 # 3. 启动（自动建库建表 shi_llm_kb，并托管前端静态页面）
 npm start
-# => http://localhost:8325
+# => http://localhost:8423
 
 # 4. 浏览器访问
-#    首页（含 hh 悬浮球）：http://localhost:8325/index.html
-#    知识库管理：http://localhost:8325/knowledge.html
+#    首页（含 hh 悬浮球）：http://localhost:8423/index.html
+#    知识库管理：http://localhost:8423/knowledge.html
 ```
 
 接口清单见 `24002120423-shizihui-interface.md`，建表 SQL 与测试数据见 `24002120423-shizihui-database.md`，
