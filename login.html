@@ -8,6 +8,13 @@
 <meta name="author" content="24002120423 石子卉">
 <meta name="date" content="2026-12-05 ~ 2026-12-09">
 <link rel="stylesheet" href="css/shi_style.css">
+<style>
+  /* 身份切换（学号 24002120423 石子卉）：普通用户 / 管理员 */
+  .shi_role_tabs { display: flex; gap: 0; margin: 0 0 18px; background: #f2f3f5; border-radius: 10px; padding: 4px; }
+  .shi_role_tabs button { flex: 1; border: 0; background: transparent; padding: 9px 0; border-radius: 8px; font-size: 14px; font-weight: 600; color: #6b707a; cursor: pointer; transition: all .2s; }
+  .shi_role_tabs button.is_active { background: #fff; color: #1b1d21; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .shi_role_tip { margin: -8px 0 14px; font-size: 11.5px; color: #9aa0aa; text-align: center; line-height: 1.5; }
+</style>
 </head>
 <body>
 <div id="shi_app">
@@ -24,7 +31,12 @@
     </div>
 
     <form class="shi_login_form" id="shi_login_form" autocomplete="off">
-      <h2>手机号登录</h2>
+      <div class="shi_role_tabs" id="shi_role_tabs">
+        <button type="button" data-role="user" class="is_active">普通用户</button>
+        <button type="button" data-role="admin">管理员</button>
+      </div>
+      <p class="shi_role_tip" id="shi_role_tip">普通用户登录后仅可访问前台（修图 / 灵感 / 我的）</p>
+      <h2 id="shi_login_title">手机号登录</h2>
 
       <div class="shi_form_row">
         <label for="shi_login_phone">手机号 <i>*</i></label>

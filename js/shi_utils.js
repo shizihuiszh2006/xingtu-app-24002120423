@@ -180,6 +180,8 @@
       localStorage.removeItem(LS_USER);
     },
     isLogin: function () { return !!Auth.token(); },
+    /** 当前登录用户是否为管理员（学号 24002120423 石子卉：双身份隔离） */
+    isAdmin: function () { var u = Auth.user(); return !!(u && u.role === 'admin'); },
     /** 受保护接口统一携带的请求头 */
     headers: function () {
       return Auth.token() ? { Authorization: 'Bearer ' + Auth.token() } : {};
@@ -260,7 +262,34 @@
 
   /* ==================== 5. 图表：已改用本地 ECharts（见 js/echarts.min.js），此节为空 ==================== */
 
-  /* ==================== 6. 导出 ==================== */
+  /* ==================== 6. 双身份角色守卫（学号 24002120423 石子卉） ====================
+   * 管理员：只能进后台 admin.html，访问前台其他页一律拦回后台
+   * 普通用户：可访问前台，但不能进后台 admin.html
+   * 认证页 login/register 不拦截（用于登录、切换身份、重新登录）
+   */
+  function shiGuardRole() {
+    var file = location.pathname.split('/').pop() || 'index.html';
+    if (file === 'login.html' || file === 'register.html') return; // 认证页放行
+    var logged = Auth.isLogin();
+    var admin = Auth.isAdmin();
+    var isAdminPage = file === 'admin.html';
+    if (isAdminPage) {
+      // 后台页：仅管理员可进入
+      if (!logged || !admin) {
+        Shi.toast && Shi.toast('仅管理员可访问后台，请先以管理员身份登录');
+        setTimeout(function () { location.href = 'login.html'; }, 600);
+      }
+    } else {
+      // 前台页：管理员不可进行前台操作
+      if (logged && admin) {
+        Shi.toast && Shi.toast('管理员账号仅可访问后台管理');
+        setTimeout(function () { location.href = 'admin.html'; }, 600);
+      }
+    }
+  }
+
+  /* ==================== 7. 导出 ==================== */
+  Shi.guardRole = shiGuardRole;
   Shi.cover = shiAutoCover;
   Shi.icon = shiIcon;
   Shi.esc = shiEsc;
@@ -277,4 +306,11 @@
   Shi.fadeIn = shiFadeIn;
   Shi.auth = Auth;
   global.Shi = Shi;
+
+  /* 自动执行角色守卫：所有引入本文件的页面都受双身份隔离约束 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { shiGuardRole(); });
+  } else {
+    shiGuardRole();
+  }
 })(window);

@@ -147,12 +147,20 @@
       return Promise.resolve(resp(ok({ phone: body.phone })));
     }
     if (p === '/api/shi/user/login' && method === 'POST') {
+      /* 内置管理员账号（学号 24002120423 石子卉）：不入库，仅演示双身份分流 */
+      var ADMIN_PHONE = '13900000000', ADMIN_PWD = 'admin123456';
+      if (body.phone === ADMIN_PHONE && body.password === ADMIN_PWD) {
+        var atk = 'demo-admin-' + Date.now().toString(36);
+        var ats = lsGet('shi_demo_tokens', []); ats.push(atk); lsSet('shi_demo_tokens', ats);
+        var atm = lsGet('shi_demo_tokenmap', {}); atm[atk] = ADMIN_PHONE; lsSet('shi_demo_tokenmap', atm);
+        return Promise.resolve(resp(ok({ token: atk, user: { phone: masked(ADMIN_PHONE), nickname: '系统管理员', sign: '', role: 'admin' } })));
+      }
       var hit = usersAll().filter(function (x) { return x.phone === body.phone && x.password === body.password; })[0];
       if (!hit) return Promise.resolve(resp({ code: 1, msg: '手机号或密码错误' }));
       var tk = 'demo-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
       var tokens = lsGet('shi_demo_tokens', []); tokens.push(tk); lsSet('shi_demo_tokens', tokens);
       var tm = lsGet('shi_demo_tokenmap', {}); tm[tk] = hit.phone; lsSet('shi_demo_tokenmap', tm);
-      return Promise.resolve(resp(ok({ token: tk, user: { phone: masked(hit.phone), nickname: hit.nickname, sign: hit.sign } })));
+      return Promise.resolve(resp(ok({ token: tk, user: { phone: masked(hit.phone), nickname: hit.nickname, sign: hit.sign, role: 'user' } })));
     }
     if (p === '/api/shi/user/profile' && method === 'GET') {
       var cur = userByToken(headers);

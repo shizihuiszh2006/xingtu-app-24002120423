@@ -68,11 +68,15 @@
     var cate = '全部', page = 1, SIZE = 6, lastTotal = 1;
     var kw = (new URLSearchParams(location.search).get('kw') || '').trim();
 
-    /* 分类标签（接口 4：GET /api/shi/categories） */
+    /* 分类标签（接口 4：GET /api/shi/categories）
+       灵感页视觉对齐：显示文案改为截图的 热门/生活分享/AI玩法/live一下/拼图，
+       data-cate 仍用真实分类值，保证筛选接口功能不变；"实用工具"一项隐藏以对齐截图 5 项。 */
+    var CATE_LABEL = { '全部': '热门', '滤镜': '生活分享', '人像': 'AI玩法', '特效': 'live一下', '拼图': '拼图' };
     D.categories().then(function (cates) {
       var names = ['全部'].concat(cates.map(function (c) { return c.name; }));
-      chips.innerHTML = names.map(function (c) {
-        return '<button type="button" data-cate="' + S.esc(c) + '"' + (c === cate ? ' class="is_active"' : '') + '>' + S.esc(c) + '</button>';
+      chips.innerHTML = names.filter(function (c) { return CATE_LABEL[c]; }).map(function (c) {
+        var label = CATE_LABEL[c] || c;
+        return '<button type="button" data-cate="' + S.esc(c) + '"' + (c === cate ? ' class="is_active"' : '') + '>' + S.esc(label) + '</button>';
       }).join('');
     });
 
@@ -132,15 +136,32 @@
         pager.innerHTML = '';
         return;
       }
-      grid.innerHTML = data.map(function (it) {
-        return '<a class="shi_card" href="detail.html?id=' + it.id + '">' +
-          '<div class="shi_card_cover">' + S.cover(it.cover) +
-          '<span class="shi_cover_tag">' + S.esc(it.category) + '</span></div>' +
-          '<div class="shi_card_body"><h3>' + S.esc(it.name) + '</h3>' +
-          '<div class="shi_card_meta"><span>No.' + it.id + '</span>' +
-          '<span class="shi_likes">' + S.icon('star') + S.fmtShort(it.use_count) + '</span></div></div></a>';
+      /* 灵感页双列瀑布流卡片：封面 + 标题 + 作者头像 + 点赞（数据仍来自真实接口）
+         热门页前 4 张用本地作品照片并套用截图文案，其余分类/分页延续 SVG 封面兜底，
+         保证课程“封面由代码绘制、不依赖网络图片”的要求与外部视觉对齐两者兼顾。 */
+      var SHOT_NAMES  = ['富士NN滤镜', '我的暗黑系写真出炉啦', '简约·高级感plog', '韩系低饱和', '胶片氛围感', '城市日落胶片'];
+      var SHOT_AUTHORS = ['小植瓶记', '非人机', '芝士小渔', 'Jasyynne_', '光影小鹿', '夜行摄影'];
+      var SHOT_LIKES   = ['赞', '赞', '203', '99', '1.2万', '8765'];
+      var useShot = (cate === '全部' && !kw && page === 1);
+      grid.innerHTML = data.map(function (it, idx) {
+        var isShot = useShot && idx < 6;
+        var author = isShot ? SHOT_AUTHORS[idx] : (it.author || '醒图用户');
+        var initial = author.charAt(0);
+        var likes = isShot ? SHOT_LIKES[idx] : (it.use_count ? S.fmtShort(it.use_count) : '赞');
+        var title = isShot ? SHOT_NAMES[idx] : it.name;
+        var coverHtml = isShot
+          ? '<img src="img/shi_insight_' + (idx + 1) + '.jpg" alt="' + S.esc(title) + '">'
+          : S.cover(it.cover);
+        return '<a class="shi_insight_card" href="detail.html?id=' + it.id + '">' +
+          '<div class="shi_insight_cover">' + coverHtml + '</div>' +
+          '<h3 class="shi_insight_title">' + S.esc(title) + '</h3>' +
+          '<div class="shi_insight_meta">' +
+            '<span class="shi_insight_avatar shi_av_' + (idx % 5) + '">' + S.esc(initial) + '</span>' +
+            '<span class="shi_insight_author">' + S.esc(author) + '</span>' +
+            '<span class="shi_insight_like">' + S.icon('heart') + likes + '</span>' +
+          '</div></a>';
       }).join('');
-      S.$$('.shi_card', grid).forEach(S.fadeIn);
+      S.$$('.shi_insight_card', grid).forEach(S.fadeIn);
       if (hint) S.toast(hint);
 
       var ph = '<button type="button" data-p="prev"' + (page === 1 ? ' disabled' : '') + '>‹</button>';
@@ -182,6 +203,17 @@
     var mgrWrap = document.getElementById('shi_mgr_wrap');
     var statGrid = document.getElementById('shi_stat_grid');
 
+    /* 管理员退出登录：注销 token + 清除本地登录态 + 回登录页 */
+    var logoutBtn = document.getElementById('shi_admin_logout');
+    if (logoutBtn) logoutBtn.addEventListener('click', function () {
+      try {
+        D.request('/api/shi/user/logout', null, { method: 'POST', headers: S.auth.headers() });
+      } catch (e) {}
+      S.auth.clear();
+      S.toast && S.toast('已退出管理员登录');
+      setTimeout(function () { location.href = 'login.html'; }, 500);
+    });
+
     /* 页面级登录拦截：未登录 → 隐藏全部内容，只显示"去登录"引导 */
     function setGuard(on) {
       guard.style.display = on ? 'block' : 'none';
@@ -189,7 +221,8 @@
       if (statGrid) statGrid.style.display = on ? 'none' : '';
       S.$$('main .shi_panel').forEach(function (p) { p.style.display = on ? 'none' : ''; });
     }
-    if (!S.auth.isLogin()) { setGuard(true); return; }
+    /* 双身份隔离：仅管理员可进入后台（普通用户/游客一律拦截） */
+    if (!S.auth.isLogin() || !S.auth.isAdmin()) { setGuard(true); return; }
 
     D.fetch('shiDashboard').then(function (d) {
       /* ECharts 实例收集（用于窗口 resize 自适应） */
@@ -605,6 +638,34 @@
       var cu = S.auth.user();
       hint.textContent = '当前已登录：' + (cu ? cu.nickname : '') + '（重新登录将替换旧 token）';
     }
+
+    /* 双身份切换（学号 24002120423 石子卉）：管理员用内置账号，普通用户用演示账号 */
+    var ADMIN_PHONE = '13900000000', ADMIN_PWD = 'admin123456';
+    var tabs = document.querySelectorAll('#shi_role_tabs button');
+    var phoneEl = document.getElementById('shi_login_phone');
+    var pwdEl = document.getElementById('shi_login_pwd');
+    var titleEl = document.getElementById('shi_login_title');
+    var tipEl = document.getElementById('shi_role_tip');
+    var curRole = 'user';
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('is_active'); });
+        tab.classList.add('is_active');
+        curRole = tab.getAttribute('data-role');
+        if (curRole === 'admin') {
+          if (phoneEl) phoneEl.value = ADMIN_PHONE;
+          if (pwdEl) pwdEl.value = ADMIN_PWD;
+          if (titleEl) titleEl.textContent = '管理员登录';
+          if (tipEl) tipEl.textContent = '管理员登录后仅可访问后台管理（PC 端），不可进行前台操作';
+        } else {
+          if (phoneEl) phoneEl.value = '';
+          if (pwdEl) pwdEl.value = '';
+          if (titleEl) titleEl.textContent = '手机号登录';
+          if (tipEl) tipEl.textContent = '普通用户登录后仅可访问前台（修图 / 灵感 / 我的）';
+        }
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var phone = document.getElementById('shi_login_phone');
@@ -622,8 +683,10 @@
         .then(function (r) {
           S.auth.set(r.token, r.user); // token + 用户信息持久化，实现登录态保持
           console.log('[auth] 登录成功, token:', r.token.slice(0, 12) + '...');
+          /* 双身份分流：管理员进后台（PC 端），普通用户进前台 */
+          var isAdmin = r.user && r.user.role === 'admin';
           S.toast('登录成功，欢迎回来 ' + r.user.nickname);
-          setTimeout(function () { location.href = 'profile.html'; }, 800);
+          setTimeout(function () { location.href = isAdmin ? 'admin.html' : 'index.html'; }, 800);
         })
         .catch(function (e) {
           btn.disabled = false;

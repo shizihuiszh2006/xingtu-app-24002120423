@@ -26,6 +26,12 @@ async function requireAuth(req, res, next) {
       'SELECT token, phone, expires_at FROM shi_tokens WHERE token = ? AND expires_at > NOW()',
       [token]);
     if (!rows.length) return res.json({ code: 401, msg: '登录已过期，请重新登录', data: null });
+    // 内置管理员账号放行（不入库，用于双身份演示）
+    if (rows[0].phone === '13900000000') {
+      req.user = { id: 0, phone: rows[0].phone, nickname: '系统管理员', sign: '', role: 'admin' };
+      req.token = token;
+      return next();
+    }
     const [users] = await pool.query(
       'SELECT id, phone, nickname, sign, created_at FROM shi_users WHERE phone = ?',
       [rows[0].phone]);
@@ -70,6 +76,20 @@ router.post('/login', async (req, res) => {
   if (!/^1[3-9]\d{9}$/.test(ph)) return res.json({ code: 1, msg: '手机号格式不正确', data: null });
   if (!pw) return res.json({ code: 2, msg: '密码不能为空', data: null });
   try {
+    // 内置管理员账号（学号 24002120423 石子卉）：不入库，仅用于双身份演示分流
+    const ADMIN_PHONE = '13900000000', ADMIN_PWD = 'admin123456';
+    if (ph === ADMIN_PHONE && pw === ADMIN_PWD) {
+      await pool.query('DELETE FROM shi_tokens WHERE phone = ? AND expires_at <= NOW()', [ph]);
+      const token = crypto.randomBytes(24).toString('hex');
+      await pool.query(
+        'INSERT INTO shi_tokens (token, phone, expires_at) VALUES (?,?, DATE_ADD(NOW(), INTERVAL 7 DAY))',
+        [token, ph]);
+      console.log('[user] 管理员登录成功:', ph);
+      return res.json({
+        code: 0, msg: '登录成功',
+        data: { token, user: { phone: maskPhone(ph), nickname: '系统管理员', sign: '', vip: false, role: 'admin' } }
+      });
+    }
     const [users] = await pool.query('SELECT * FROM shi_users WHERE phone = ?', [ph]);
     if (!users.length) return res.json({ code: 3, msg: '账号不存在，请先注册', data: null });
     const u = users[0];
@@ -85,7 +105,7 @@ router.post('/login', async (req, res) => {
     console.log('[user] 登录成功:', ph, 'token:', token.slice(0, 12) + '...');
     res.json({
       code: 0, msg: '登录成功',
-      data: { token, user: { phone: maskPhone(ph), nickname: u.nickname, sign: u.sign || '', vip: false } }
+      data: { token, user: { phone: maskPhone(ph), nickname: u.nickname, sign: u.sign || '', vip: false, role: 'user' } }
     });
   } catch (e) {
     res.json({ code: 5203, msg: '登录失败：' + e.message, data: null });

@@ -4,11 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <!-- 醒图手机版App仿站-模板中心(二级栏目页) | 学号:24002120423 姓名:石子卉 -->
-<title>模板中心 - 醒图 App 手机版 | 24002120423 石子卉</title>
+<title>灵感 - 醒图 App 手机版 | 24002120423 石子卉</title>
 <meta name="author" content="24002120423 石子卉">
 <meta name="date" content="2026-12-05 ~ 2026-12-09">
 <link rel="stylesheet" href="css/shi_style.css">
 <link rel="stylesheet" href="css/shi_hh.css">
+<style>
+  /* 灵感页样式（照片同款，全部 shi_ 前缀，学号 24002120423 石子卉） */
+  /* 隐藏静态演示横幅与智能客服悬浮球：还原真实 App 界面，只作用于本页 */
+  .shi_insight > div[style*="99999"] { display: none !important; }
+  .shi_insight [id="hh_ball"], .shi_insight [id="hh_panel"] { display: none !important; }
+  .shi_insight #shi_app { background: #fff; }
+  .shi_insight #shi_statusbar { background: #fff; color: #26282c; }
+  .shi_insight .shi_sb_pill { background: #17181c; color: #fff; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 13px; font-size: 10.5px; }
+  .shi_insight .shi_sb_pill svg { width: 12px; height: 12px; flex: none; }
+  .shi_insight .shi_sb_icons { display: inline-flex; align-items: center; gap: 5px; }
+  .shi_insight .shi_sb_icons svg { width: 13px; height: 13px; }
+  .shi_sb_apps { display: inline-flex; gap: 3px; margin-left: 4px; }
+  .shi_sb_apps b { font-size: 9px; font-weight: 700; }
+  .shi_sb_apps b:nth-child(1) { color: #fe2c55; }
+  .shi_sb_apps b:nth-child(2) { color: #25f4ee; }
+  .shi_sb_apps b:nth-child(3) { color: #4a90e2; }
+  .shi_sb_5g { font-size: 10px; font-weight: 700; letter-spacing: -.5px; }
+  .shi_sb_pct { font-size: 10px; font-weight: 700; margin-left: 1px; }
+  .shi_insight_search { display: flex; align-items: center; gap: 11px; padding: 9px 16px 5px; background: #fff; }
+  .shi_insight_searchbox { flex: 1; display: flex; align-items: center; gap: 8px; height: 38px; border-radius: 999px; background: #f2f3f5; padding: 0 14px; color: #a9adb5; font-size: 13.5px; }
+  .shi_insight_searchbox svg { width: 17px; height: 17px; flex: none; }
+  .shi_insight_searchbox input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; font-family: inherit; color: #26282c; }
+  .shi_insight_searchbox input::placeholder { color: #a9adb5; }
+  .shi_insight_searchbtn { font-size: 14.5px; color: #26282c; font-weight: 600; white-space: nowrap; }
+  .shi_insight #shi_header { display: none; }
+  .shi_insight_body { background: #fff; padding-top: 4px; }
+  .shi_insight .shi_search_bar, .shi_insight .shi_sec_head, .shi_insight_body > p { display: none; }
+  .shi_insight_cats { display: flex; gap: 20px; align-items: center; padding: 6px 16px 4px; background: #fff; overflow-x: auto; white-space: nowrap; }
+  .shi_insight_cats::-webkit-scrollbar { display: none; }
+  .shi_insight .shi_insight_cats button { background: none !important; border: 0 !important; height: auto; flex: none; font-size: 15.5px; color: #90949c; padding: 8px 0 10px; position: relative; transition: color .2s; }
+  .shi_insight .shi_insight_cats button.is_active { color: #1b1d21; font-weight: 800; background: transparent; border: 0; }
+  .shi_insight .shi_insight_cats button.is_active::after { content: ""; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: #1b1d21; }
+  .shi_insight_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 10px; padding: 8px 12px 20px; }
+  .shi_insight_card { display: block; color: inherit; }
+  .shi_insight_cover { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1 / 1.06; background: #f2f3f5; }
+  .shi_insight_cover svg { display: block; width: 100%; height: 100%; }
+  .shi_insight_cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shi_insight_title { font-size: 13.5px; font-weight: 600; color: #26282c; line-height: 1.45; margin: 8px 2px 6px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .shi_insight_meta { display: flex; align-items: center; gap: 5px; padding: 0 2px; }
+  .shi_insight_avatar { width: 19px; height: 19px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ffb36e, #ff7a59); }
+  .shi_insight_avatar.shi_av_1 { background: linear-gradient(135deg, #a18cd1, #7b6fd4); }
+  .shi_insight_avatar.shi_av_2 { background: linear-gradient(135deg, #6ec6ff, #4a90e2); }
+  .shi_insight_avatar.shi_av_3 { background: linear-gradient(135deg, #7ed957, #3faa5c); }
+  .shi_insight_avatar.shi_av_4 { background: linear-gradient(135deg, #ff85a8, #f5527b); }
+  .shi_insight_author { font-size: 11px; color: #90949c; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shi_insight_like { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: #90949c; white-space: nowrap; }
+  .shi_insight_like svg { width: 14px; height: 14px; }
+  .shi_insight_fab { position: fixed; bottom: calc(var(--shi-tabbar-h) + 16px); right: calc(50% - 210px + 16px); width: 54px; height: 54px; border-radius: 50%; border: 0; background: #cdf552; color: #1b1d21; font-size: 31px; font-weight: 300; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(160, 210, 50, .45); z-index: 90; cursor: pointer; }
+  .shi_insight_fab:active { transform: scale(.94); }
+  .shi_insight #shi_tabbar a { font-size: 14px; }
+  .shi_insight #shi_tabbar a.is_active { color: #1b1d21; font-weight: 700; position: relative; }
+  .shi_insight #shi_tabbar a.is_active::after { content: ""; position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); width: 24px; height: 4px; border-radius: 2px; background: #cdf552; }
+  .shi_insight_tab_me { position: relative; }
+  .shi_insight_badge { position: absolute; top: -3px; left: 60%; background: #ff4d4f; color: #fff; font-size: 9px; font-style: normal; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 999px; box-shadow: 0 1px 3px rgba(255, 77, 79, .4); }
+</style>
 <style>
   /* 分页条（本页专用，仍以 shi_ 前缀命名） */
   .shi_pager { display: flex; justify-content: center; gap: 7px; padding: 16px 0 4px; }
@@ -39,50 +94,35 @@
   .shi_search_bar input::placeholder { color: #b7bcc5; }
 </style>
 </head>
-<body>
+<body class="shi_insight">
 <div id="shi_app">
 
-  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+  <div id="shi_statusbar"><span class="shi_sb_time">12:06<i class="shi_sb_apps"><b>♪</b><b>◉</b><b>▣</b></i></span><span class="shi_sb_pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="9" width="8" height="6" rx="2"/><path d="M11 12h4a3 3 0 013 3v2"/></svg>2台</span><span class="shi_sb_icons"><span class="shi_sb_5g">5G</span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3" height="7" rx="1"/><rect x="8" y="10" width="3" height="11" rx="1"/><rect x="13" y="6" width="3" height="15" rx="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10a11 11 0 0116 0"/><path d="M7.5 13.5a7 7 0 019 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></svg><i class="shi_sb_batt"></i><b class="shi_sb_pct">89%</b></span></div>
 
-  <header id="shi_header">
-    <div class="shi_header_inner">
-      <a class="shi_header_back" href="index.html" title="返回首页">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      </a>
-      <span class="shi_header_title">模板中心</span>
-      <div class="shi_header_right"><a class="shi_avatar_mini" href="login.html">石</a></div>
+  <!-- 搜索框（保留 input 供服务端搜索接口使用） -->
+  <div class="shi_insight_search">
+    <div class="shi_insight_searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#a9adb5" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="shi_search_input" placeholder="撕下一页电子日记" autocomplete="off">
     </div>
-  </header>
+    <a class="shi_insight_searchbtn" href="javascript:void(0)">搜索</a>
+  </div>
 
-  <main class="shi_page_body">
-    <!-- 面包屑（二级页面） -->
-    <div style="padding:11px 16px 0;font-size:12px;color:#9aa0aa">
-      <a href="index.html" style="color:#9aa0aa">首页</a> / <span style="color:#22242a">模板中心</span>
-    </div>
-
-    <div class="shi_search_bar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" id="shi_search_input" placeholder="搜索模板名称 / 分类 / 简介" autocomplete="off">
-    </div>
-
-    <div class="shi_sec_head" style="padding-bottom:6px">
-      <h2>精选模板</h2>
-      <span class="shi_more" id="shi_tpl_count">加载中…</span>
-    </div>
-    <p style="padding:0 16px 8px;font-size:12px;color:#5b6068">数据由 Express + MySQL 真实接口动态加载（列表 / 分类 / 搜索 / 分页）。</p>
-
-    <!-- 分类筛选（接口 2：shiTemplates） -->
-    <div class="shi_chips" id="shi_tpl_chips"></div>
-    <div class="shi_grid2" id="shi_tpl_grid"></div>
+  <main class="shi_page_body shi_insight_body">
+    <!-- 分类筛选（接口 4：GET /api/shi/categories） -->
+    <div class="shi_chips shi_insight_cats" id="shi_tpl_chips"></div>
+    <div class="shi_grid2 shi_insight_grid" id="shi_tpl_grid"></div>
     <div id="shi_tpl_pager"></div>
+    <span id="shi_tpl_count" style="display:none">加载中…</span>
   </main>
 
+  <!-- 右下角悬浮发布按钮 -->
+  <button type="button" class="shi_insight_fab" title="发布作品">+</button>
+
   <nav id="shi_tabbar">
-    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>首页</a>
-    <a href="templates.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>模板</a>
-    <a href="edit.html" class="shi_tab_center"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>编辑</a>
-    <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>我的</a>
-    <a href="login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>登录</a>
+    <a href="index.html">修图</a>
+    <a href="templates.html" class="is_active">灵感</a>
+    <a href="profile.html" class="shi_insight_tab_me">我的<i class="shi_insight_badge">99+</i></a>
   </nav>
 
 </div>

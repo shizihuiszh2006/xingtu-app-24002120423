@@ -3,137 +3,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<!-- 醒图手机版App仿站-我的(个人设置) | 学号:24002120423 姓名:石子卉 -->
+<!-- 醒图手机版App仿站-我的(个人主页) | 学号:24002120423 姓名:石子卉 -->
 <title>我的 - 醒图 App 手机版 | 24002120423 石子卉</title>
 <meta name="author" content="24002120423 石子卉">
-<meta name="date" content="2026-12-05 ~ 2026-12-09">
+<meta name="date" content="2026-12-05 ~ 2026-12-15">
 <link rel="stylesheet" href="css/shi_style.css">
+<style>
+  /* ===== 我的-个人主页（截图同款，全部 shi_ 前缀，学号 24002120423 石子卉） ===== */
+  /* 隐藏静态演示横幅：还原真实 App 界面，只作用于本页 */
+  .shi_myprofile > div[style*="99999"],
+  .shi_myprofile #shi_app > div[style*="99999"] { display: none !important; }
+
+  .shi_myprofile #shi_app { background: #fff; }
+  /* 状态栏（白底黑字，提高优先级覆盖全局深色状态栏） */
+  .shi_myprofile #shi_statusbar.shi_mp_sb { background: #fff !important; color: #26282c !important; border-bottom: 0; }
+  .shi_myprofile .shi_sb_time { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .shi_myprofile .shi_sb_apps { display: inline-flex; gap: 4px; font-style: normal; }
+  .shi_myprofile .shi_sb_apps b { font-size: 10px; font-weight: 800; }
+  .shi_myprofile .shi_sb_apps b:nth-child(1) { color: #ff7a45; }
+  .shi_myprofile .shi_sb_apps b:nth-child(2) { color: #111; }
+  .shi_myprofile .shi_sb_apps b:nth-child(3) { color: #4a90e2; }
+  .shi_myprofile .shi_sb_pill { background: #17181c; color: #fff; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 13px; font-size: 10.5px; }
+  .shi_myprofile .shi_sb_pill svg { width: 12px; height: 12px; flex: none; }
+  .shi_myprofile .shi_sb_icons { display: inline-flex; align-items: center; gap: 5px; }
+  .shi_myprofile .shi_sb_icons svg { width: 13px; height: 13px; }
+  .shi_myprofile .shi_sb_5g { font-size: 10px; font-weight: 700; letter-spacing: -.5px; }
+  .shi_myprofile .shi_sb_batt { width: 20px; height: 10px; border: 1px solid #26282c; border-radius: 3px; position: relative; display: inline-block; }
+  .shi_myprofile .shi_sb_batt::before { content: ""; position: absolute; left: 1.5px; top: 1.5px; bottom: 1.5px; width: 70%; background: #26282c; border-radius: 1px; }
+  .shi_myprofile .shi_sb_pct { font-size: 10px; font-weight: 700; margin-left: 1px; }
+
+  /* 顶部工具条 */
+  .shi_mp_toolbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px 8px; background: #fff; }
+  .shi_mp_toolbar_l, .shi_mp_toolbar_r { display: flex; align-items: center; gap: 18px; }
+  .shi_mp_toolbar button { background: none; border: 0; padding: 0; color: #1b1d21; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .shi_mp_toolbar button svg { width: 23px; height: 23px; }
+  .shi_mp_msg { display: inline-flex; align-items: center; gap: 6px; background: #f2f3f5; border-radius: 999px; padding: 6px 13px; font-size: 13.5px; color: #1b1d21; position: relative; }
+  .shi_mp_msg svg { width: 17px; height: 17px; }
+  .shi_mp_msg .shi_mp_msgdot { position: absolute; top: -4px; right: -4px; background: #ff4d4f; color: #fff; font-size: 9px; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 999px; }
+  #shi_header { display: none; }
+
+  .shi_mp_body { background: #fff; padding: 4px 16px 24px; }
+  /* 用户信息 */
+  .shi_mp_user { display: flex; align-items: center; gap: 13px; margin-top: 6px; }
+  .shi_mp_avatar { width: 74px; height: 74px; border-radius: 50%; overflow: hidden; flex: none; background: #a9d9d2; }
+  .shi_mp_avatar svg { width: 100%; height: 100%; display: block; }
+  .shi_mp_userinfo { min-width: 0; flex: 1; }
+  .shi_mp_namerow { display: flex; align-items: center; gap: 8px; }
+  .shi_mp_name { font-size: 19px; font-weight: 800; color: #1b1d21; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shi_mp_vip { flex: none; background: #1b1d21; color: #f4d08a; font-size: 10px; font-weight: 700; padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+  .shi_mp_xhtid { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #90949c; margin: 7px 0 0; }
+  .shi_mp_xhtid svg { width: 14px; height: 14px; }
+
+  /* 数据统计 */
+  .shi_mp_stats { display: flex; align-items: center; gap: 30px; margin: 20px 0 0; }
+  .shi_mp_stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .shi_mp_stat b { font-size: 19px; font-weight: 800; color: #1b1d21; line-height: 1.1; }
+  .shi_mp_stat span { font-size: 12.5px; color: #6b707a; }
+  .shi_mp_editbtn { margin-left: auto; background: #fff; border: 1px solid #d9dce2; border-radius: 8px; padding: 8px 15px; font-size: 13.5px; font-weight: 600; color: #1b1d21; cursor: pointer; }
+  .shi_mp_editbtn:active { background: #f5f6f8; }
+
+  /* 简介 */
+  .shi_mp_bio { font-size: 13px; color: #9a9ea6; margin: 16px 0 0; }
+  .shi_mp_bio a { color: #2f8bf0; text-decoration: none; font-weight: 600; margin: 0 3px; }
+
+  /* 投稿横幅 */
+  .shi_mp_banner { display: flex; align-items: center; gap: 10px; background: linear-gradient(100deg, #eaf6f2, #eef7f4); border-radius: 12px; padding: 10px; margin-top: 18px; text-decoration: none; }
+  .shi_mp_banner_thumb { width: 46px; height: 46px; border-radius: 8px; overflow: hidden; flex: none; background: #333; }
+  .shi_mp_banner_thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shi_mp_banner_text { flex: 1; min-width: 0; }
+  .shi_mp_banner_text b { display: block; font-size: 14px; font-weight: 700; color: #1b1d21; margin-bottom: 4px; }
+  .shi_mp_banner_text em { display: block; font-size: 11.5px; color: #6b707a; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shi_mp_banner_text em i { color: #ff5a36; font-style: normal; font-weight: 700; }
+  .shi_mp_banner_btn { flex: none; background: #1b1d21; color: #fff; font-size: 12.5px; font-weight: 700; padding: 8px 13px; border-radius: 8px; }
+
+  /* 两个入口 */
+  .shi_mp_entries { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .shi_mp_entry { display: flex; align-items: center; gap: 10px; background: #f6f7f9; border-radius: 12px; padding: 13px 12px; text-decoration: none; color: #1b1d21; }
+  .shi_mp_entry .shi_mp_eicon { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .shi_mp_entry .shi_mp_eicon svg { width: 20px; height: 20px; }
+  .shi_mp_entry b { display: block; font-size: 14px; font-weight: 700; }
+  .shi_mp_entry span { display: block; font-size: 11.5px; color: #90949c; margin-top: 3px; }
+  /* 后台管理入口（补回，风格与入口卡一致） */
+  .shi_mp_admin { display: flex; align-items: center; gap: 10px; background: #f6f7f9; border-radius: 12px; padding: 13px 12px; margin-top: 10px; text-decoration: none; color: #1b1d21; }
+  .shi_mp_admin .shi_mp_eicon { width: 34px; height: 34px; border-radius: 9px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .shi_mp_admin .shi_mp_eicon svg { width: 20px; height: 20px; }
+  .shi_mp_admin b { display: block; font-size: 14px; font-weight: 700; }
+  .shi_mp_admin span.desc { display: block; font-size: 11.5px; color: #90949c; margin-top: 3px; }
+  .shi_mp_admin .shi_mp_arrow { margin-left: auto; color: #b7bcc5; font-size: 20px; }
+
+  /* Tab */
+  .shi_mp_tabs { display: flex; align-items: center; justify-content: space-around; border-bottom: 1px solid #f0f1f3; margin: 22px -16px 0; padding: 0 6px; }
+  .shi_mp_tabs button { background: none; border: 0; padding: 12px 4px 14px; font-size: 15px; color: #6b707a; position: relative; cursor: pointer; }
+  .shi_mp_tabs button.is_active { color: #1b1d21; font-weight: 800; }
+  .shi_mp_tabs button.is_active::after { content: ""; position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: #1b1d21; }
+
+  /* 空状态 */
+  .shi_mp_empty { text-align: center; padding: 88px 0 0; }
+  .shi_mp_empty b { display: block; font-size: 16px; font-weight: 700; color: #1b1d21; }
+  .shi_mp_empty span { display: block; font-size: 13.5px; color: #a9adb5; margin-top: 12px; }
+
+  /* 右下角绿色发布按钮 */
+  .shi_mp_fab { position: fixed; bottom: calc(var(--shi-tabbar-h) + 16px); right: calc(50% - 210px + 16px); width: 54px; height: 54px; border-radius: 50%; border: 0; background: #cdf552; color: #1b1d21; font-size: 31px; font-weight: 300; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(160, 210, 50, .45); z-index: 90; cursor: pointer; }
+  .shi_mp_fab:active { transform: scale(.94); }
+
+  /* 底部导航 */
+  .shi_mp_tabbar a { font-size: 14px; }
+  .shi_mp_tabbar a.is_active { color: #1b1d21 !important; font-weight: 700; }
+  .shi_mp_tab_me { position: relative; }
+  .shi_mp_badge { position: absolute; top: -4px; left: 62%; background: #ff4d4f; color: #fff; font-size: 9px; font-style: normal; font-weight: 700; line-height: 1; padding: 2px 5px; border-radius: 999px; box-shadow: 0 1px 3px rgba(255, 77, 79, .4); }
+
+  /* 隐藏的功能容器：保留原有接口能力，不参与视觉展示 */
+  .shi_mp_legacy { display: none !important; }
+</style>
 </head>
-<body>
+<body class="shi_myprofile">
 <div id="shi_app">
 
-  <div id="shi_statusbar"><span>9:41</span><span>醒图 XINGTU</span><span>5G 100%</span></div>
+  <!-- 状态栏（截图同款：时间 / 应用图标 / 灵动岛 / 5G 电量） -->
+  <div id="shi_statusbar" class="shi_mp_sb"><span class="shi_sb_time">12:37<i class="shi_sb_apps"><b>◉</b><b>♪</b><b>▣</b></i></span><span class="shi_sb_pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="9" width="8" height="6" rx="2"/><path d="M11 12h4a3 3 0 013 3v2"/></svg>1台</span><span class="shi_sb_icons"><span class="shi_sb_5g">5G</span><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3" height="7" rx="1"/><rect x="8" y="10" width="3" height="11" rx="1"/><rect x="13" y="6" width="3" height="15" rx="1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10a11 11 0 0116 0"/><path d="M7.5 13.5a7 7 0 019 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></svg><i class="shi_sb_batt"></i><b class="shi_sb_pct">78%</b></span></div>
 
-  <header id="shi_header">
-    <div class="shi_header_inner">
-      <a class="shi_header_back" href="index.html" title="返回首页">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      </a>
-      <span class="shi_header_title">我的</span>
-      <div class="shi_header_right"><a class="shi_avatar_mini" href="login.html">石</a></div>
+  <!-- 顶部工具条 -->
+  <div class="shi_mp_toolbar">
+    <div class="shi_mp_toolbar_l">
+      <button type="button" title="菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button type="button" title="帮助"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 014.8 1c0 1.7-2.4 2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" title="扫一扫"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M4 12h16"/></svg></button>
     </div>
-  </header>
+    <div class="shi_mp_toolbar_r">
+      <button type="button" class="shi_mp_msg" title="消息"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>消息<i class="shi_mp_msgdot">99+</i></button>
+      <button type="button" title="分享"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg></button>
+    </div>
+  </div>
 
-  <main class="shi_page_body_nofab">
-    <!-- 用户信息头（登录后由 GET /api/shi/user/profile 填充） -->
-    <section class="shi_profile_head">
-      <div class="shi_profile_avatar" id="shi_pf_avatar">石</div>
-      <div>
-        <h1 id="shi_pf_head_name">石子卉</h1>
-        <p>学号 24002120423 · 普通会员</p>
-        <p id="shi_pf_head_meta">昵称：修图小石 · 138****2423</p>
+  <main class="shi_page_body shi_mp_body">
+    <!-- 用户信息 -->
+    <section class="shi_mp_user">
+      <a class="shi_mp_avatar" href="login.html" title="登录 / 注册">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="50" fill="#a9d9d2"/>
+          <path d="M38 27 Q50 19 62 27 L67 55 Q71 80 50 83 Q29 80 33 55 Z" fill="#ee9064"/>
+          <ellipse cx="43" cy="43" rx="8.5" ry="9.5" fill="#fff"/>
+          <ellipse cx="57" cy="43" rx="8.5" ry="9.5" fill="#fff"/>
+          <circle cx="45" cy="44" r="3.6" fill="#2b2b2b"/>
+          <circle cx="59" cy="44" r="3.6" fill="#2b2b2b"/>
+          <path d="M40 63 Q50 58 60 63 L58 71 Q50 75 42 71 Z" fill="#8a3340"/>
+          <path d="M43 63 l3 5 3-5 M51 63 l3 5 3-5" fill="#fff"/>
+        </svg>
+      </a>
+      <div class="shi_mp_userinfo">
+        <div class="shi_mp_namerow">
+          <h1 class="shi_mp_name">用户22915792...</h1>
+          <span class="shi_mp_vip">VIP 开通会员</span>
+        </div>
+        <p class="shi_mp_xhtid">醒图号:7458443551 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2h2"/></svg></p>
       </div>
     </section>
 
     <!-- 数据统计 -->
-    <ul class="shi_profile_nums">
-      <li><b id="shi_work_count">0</b><span>我的作品</span></li>
-      <li><b>32</b><span>我的收藏</span></li>
-      <li><b>156</b><span>使用模板</span></li>
-    </ul>
+    <div class="shi_mp_stats">
+      <div class="shi_mp_stat"><b>0</b><span>关注</span></div>
+      <div class="shi_mp_stat"><b>0</b><span>粉丝</span></div>
+      <div class="shi_mp_stat"><b>0</b><span>总使用量</span></div>
+      <button type="button" class="shi_mp_editbtn">编辑资料</button>
+    </div>
 
-    <!-- 我的作品（接口 3：shiWorks） -->
-    <div class="shi_sec_head"><h2>我的作品</h2><a class="shi_more">共 5 份</a></div>
-    <div class="shi_list" id="shi_work_list"></div>
+    <!-- 简介 -->
+    <p class="shi_mp_bio">你还没有填写个人简介，<a href="login.html">登录</a> / <a href="register.html">注册</a> 后即可添加...</p>
 
-    <!-- 常用功能 -->
-    <div class="shi_sec_head"><h2>常用功能</h2></div>
-    <div class="shi_group" style="margin-top:0">
-      <a class="shi_cell" href="edit.html">
-        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M3 21l9-9"/></svg></span>
-        <div class="shi_cell_main">开始新的创作</div>
-        <span class="shi_arrow">›</span>
+    <!-- 投稿横幅 -->
+    <a class="shi_mp_banner" href="javascript:void(0)">
+      <span class="shi_mp_banner_thumb"><img src="img/shi_insight_2.jpg" alt=""></span>
+      <span class="shi_mp_banner_text">
+        <b>最有创意的一集</b>
+        <em>投稿<i>瓜分4000元现金</i>+优质内容...</em>
+      </span>
+      <span class="shi_mp_banner_btn">去投稿</span>
+    </a>
+
+    <!-- 两个入口 -->
+    <div class="shi_mp_entries">
+      <a class="shi_mp_entry" href="javascript:void(0)">
+        <span class="shi_mp_eicon"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1d21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="10" cy="10" r="2.4"/><path d="M6.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M16 9h3M16 13h3"/></svg></span>
+        <span><b>我的AI分身</b><span>创建分身</span></span>
       </a>
-      <a class="shi_cell" href="admin.html" id="shi_cell_admin">
-        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span>
-        <div class="shi_cell_main">后台管理（数据看板）</div>
-        <span class="shi_arrow">›</span>
-      </a>
-      <a class="shi_cell" href="about.html">
-        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>
-        <div class="shi_cell_main">关于醒图</div>
-        <span class="shi_arrow">›</span>
+      <a class="shi_mp_entry" href="javascript:void(0)">
+        <span class="shi_mp_eicon"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1d21" stroke-width="2" stroke-linecap="round"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></span>
+        <span><b>我的话题</b><span>参与过的话题</span></span>
       </a>
     </div>
 
-    <!-- 个人设置表单 -->
-    <div class="shi_sec_head"><h2>账号设置</h2><span class="shi_more">保存后立即生效</span></div>
-    <form class="shi_form" id="shi_profile_form" autocomplete="off" style="padding-top:0">
-      <div class="shi_group" style="margin:0 0 12px;padding:15px">
-        <div class="shi_form_row">
-          <label for="shi_pf_nick">昵称 <i>*</i></label>
-          <input type="text" id="shi_pf_nick" value="修图小石" placeholder="2-12 个字符">
-          <div class="shi_hint">昵称将展示在你的作品与评论中</div>
-          <div class="shi_err">昵称不能少于 2 个字符</div>
-        </div>
-        <div class="shi_form_row">
-          <label for="shi_pf_city">所在城市</label>
-          <select id="shi_pf_city">
-            <option>辽宁 · 大连</option>
-            <option>辽宁 · 沈阳</option>
-            <option>北京</option>
-            <option>上海</option>
-            <option>其他城市</option>
-          </select>
-        </div>
-        <div class="shi_form_row">
-          <label for="shi_pf_sign">个性签名</label>
-          <textarea id="shi_pf_sign" placeholder="写点什么介绍自己…">用镜头记录生活，用醒图留住色彩。</textarea>
-        </div>
-        <button type="submit" class="shi_btn shi_btn_primary shi_btn_block">保存修改</button>
-      </div>
-    </form>
+    <!-- 后台管理入口（补回） -->
+    <a class="shi_mp_admin" href="admin.html">
+      <span class="shi_mp_eicon"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1d21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/><path d="M2 20h20"/></svg></span>
+      <span><b>后台管理</b><span class="desc">数据看板 · 作品 / 模板 / 用户管理</span></span>
+      <span class="shi_mp_arrow">›</span>
+    </a>
 
-    <!-- 通知偏好开关 -->
-    <div class="shi_group">
-      <div class="shi_group_title">通知偏好</div>
-      <div class="shi_cell">
-        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></span>
-        <div class="shi_cell_main">模板上新提醒</div>
-        <label class="shi_switch"><input type="checkbox" data-label="模板上新提醒" checked><i></i></label>
-      </div>
-      <div class="shi_cell">
-        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 00-7.8 0L12 6.6l-1-1a5.5 5.5 0 00-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 000-7.8z"/></svg></span>
-        <div class="shi_cell_main">社区互动通知</div>
-        <label class="shi_switch"><input type="checkbox" data-label="社区互动通知" checked><i></i></label>
-      </div>
-      <div class="shi_cell">
-        <span class="shi_cell_icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5520c" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></span>
-        <div class="shi_cell_main">活动推广邮件</div>
-        <label class="shi_switch"><input type="checkbox" data-label="活动推广邮件"><i></i></label>
-      </div>
+    <!-- Tab -->
+    <div class="shi_mp_tabs">
+      <button type="button">作品集</button>
+      <button type="button">动态</button>
+      <button type="button">收藏</button>
+      <button type="button" class="is_active">点赞</button>
     </div>
 
-    <!-- 退出登录（POST /api/shi/user/logout 注销 token） -->
-    <div class="shi_group shi_mt12">
-      <a class="shi_cell" id="shi_btn_logout" href="javascript:void(0)" style="justify-content:center;color:#e6392f;font-weight:600">
-        退出登录
-      </a>
+    <!-- 空状态 -->
+    <div class="shi_mp_empty">
+      <b>暂无内容</b>
+      <span>去获取创作灵感</span>
     </div>
   </main>
 
-  <nav id="shi_tabbar">
-    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>首页</a>
-    <a href="templates.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>模板</a>
-    <a href="edit.html" class="shi_tab_center"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>编辑</a>
-    <a href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>我的</a>
-    <a href="login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>登录</a>
+  <!-- 右下角发布按钮 -->
+  <button type="button" class="shi_mp_fab" title="发布作品">+</button>
+
+  <!-- 底部导航（三项：修图 / 灵感 / 我的99+） -->
+  <nav id="shi_tabbar" class="shi_mp_tabbar">
+    <a href="index.html">修图</a>
+    <a href="templates.html">灵感</a>
+    <a href="profile.html" class="shi_mp_tab_me is_active">我的<i class="shi_mp_badge">99+</i></a>
   </nav>
+
+  <!-- 隐藏的功能容器：保留资料编辑/退出登录/作品列表等原有接口能力，JS 照常运行 -->
+  <div class="shi_mp_legacy" aria-hidden="true">
+    <form id="shi_profile_form" autocomplete="off">
+      <span id="shi_pf_head_name"></span><span id="shi_pf_head_meta"></span><span id="shi_pf_avatar"></span>
+      <input type="text" id="shi_pf_nick" value="">
+      <textarea id="shi_pf_sign"></textarea>
+    </form>
+    <a id="shi_btn_logout" href="javascript:void(0)"></a>
+    <a id="shi_cell_admin" href="admin.html"></a>
+    <div id="shi_work_list"></div>
+    <b id="shi_work_count">0</b>
+  </div>
 
 </div>
 <script src="js/shi_demo.js"></script> <!-- Pages 静态演示层（本地域名自动旁路） -->
 <script src="data/shi_data.js"></script>
 <script src="js/shi_utils.js"></script>
 <script src="js/shi_main.js"></script>
+<script>
+/* 本页轻量交互：Tab 切换高亮、编辑资料/发布提示（shi_ 前缀，不影响全局） */
+(function () {
+  var tabs = document.querySelectorAll('.shi_mp_tabs button');
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.classList.remove('is_active'); });
+      btn.classList.add('is_active');
+    });
+  });
+  var edit = document.querySelector('.shi_mp_editbtn');
+  if (edit) edit.addEventListener('click', function () { window.Shi && Shi.toast && Shi.toast('编辑资料'); });
+  var fab = document.querySelector('.shi_mp_fab');
+  if (fab) fab.addEventListener('click', function () { location.href = 'edit.html'; });
+})();
+</script>
 </body>
 </html>
