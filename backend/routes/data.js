@@ -116,13 +116,31 @@ router.get('/filters', async (req, res) => {
 // GET /api/shi/dashboard  统计指标 + 分类排行（由 shi_templates 真实聚合）
 router.get('/dashboard', async (req, res) => {
   try {
-    const [stats] = await pool.query('SELECT metric, value FROM shi_stats');
-    const m = {};
-    stats.forEach(r => { m[r.metric] = r.value; });
+    // 仪表盘指标全部实时计算，保证后台展示的是库里最新的真实数据
+    const [[{ totalUsers }]] = await pool.query('SELECT COUNT(*) AS totalUsers FROM shi_users');
+    const [[{ todayActive }]] = await pool.query(
+      "SELECT COUNT(*) AS todayActive FROM shi_tokens WHERE expires_at > NOW()");
+    const [[{ totalWorks }]] = await pool.query('SELECT COUNT(*) AS totalWorks FROM shi_works');
+    const [[{ totalTpl }]] = await pool.query('SELECT COUNT(*) AS totalTpl FROM shi_templates');
+
+    // 周趋势：取最近 14 天 AI 问答消息数（hh 真实使用量）
+    const [trend] = await pool.query(
+      `SELECT DATE(created_at) AS d, COUNT(*) AS c FROM shi_chat_messages
+       WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 13 DAY)
+       GROUP BY DATE(created_at)`);
+    const days = [], labels = [];
+    const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000);
+      days.push(fmt(d));
+      labels.push((d.getMonth() + 1) + '-' + d.getDate());
+    }
+    const trendMap = {};
+    trend.forEach(r => { trendMap[fmt(r.d)] = Number(r.c); });
+
     const [rank] = await pool.query(
       `SELECT category AS name, SUM(use_count) AS count FROM shi_templates
        GROUP BY category ORDER BY count DESC LIMIT 5`);
-    const [[{ totalTpl }]] = await pool.query('SELECT COUNT(*) AS totalTpl FROM shi_templates');
     const max = rank.length ? rank[0].count : 1;
     const categoryRank = rank.map(r => ({
       name: r.name, count: Number(r.count), percent: Math.round(r.count / max * 100)
@@ -130,12 +148,12 @@ router.get('/dashboard', async (req, res) => {
     res.json({
       code: 0, msg: 'ok',
       data: {
-        totalUsers: Number(m.total_users || 0),
-        todayActive: Number(m.today_active || 0),
-        totalWorks: Number(m.total_works || 0),
+        totalUsers: totalUsers,
+        todayActive: todayActive,
+        totalWorks: totalWorks,
         totalTemplates: totalTpl,
-        weekTrend: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(k => Number(m[k] || 0)),
-        weekLabels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+        weekTrend: days.map(k => trendMap[k] || 0),
+        weekLabels: labels,
         categoryRank: categoryRank
       }
     });

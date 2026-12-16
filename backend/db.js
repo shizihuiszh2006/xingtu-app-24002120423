@@ -10,7 +10,8 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'shi_llm_kb',
   waitForConnections: true,
   connectionLimit: 10,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true // 本机开发库：允许 caching_sha2_password 非加密握手取公钥
 });
 
 // 初始化：库不存在则创建，表不存在则建表（幂等，便于复现）
@@ -19,7 +20,8 @@ async function init() {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASS || ''
+    password: process.env.DB_PASS || '',
+    allowPublicKeyRetrieval: true // 本机开发库：允许 caching_sha2_password 非加密握手取公钥
   });
   await bare.query(
     `CREATE DATABASE IF NOT EXISTS \`${process.env.DB_NAME || 'shi_llm_kb'}\`
