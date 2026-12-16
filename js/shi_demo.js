@@ -127,10 +127,29 @@
     var u = parseUrl(rawUrl), p = u.path, q = u.q, m;
     var RESP_FALSE = Promise.resolve(resp({ code: 1, msg: '演示模式：该功能需本地启动后端体验（node server.js，端口 8423）' }));
 
-    /* —— AI 问答 / 知识库：静态页不可用，给出明确提示 —— */
+    /* —— AI 问答 / 知识库：静态页用内置问答库模拟 RAG（本地后端才有真实大模型检索） —— */
     if (p.indexOf('/api/ai/') === 0) {
       if (p === '/api/ai/chat' && method === 'POST') {
-        var tip = 'data: ' + JSON.stringify({ done: true, sources: [], reply: '**静态演示模式**\n\nAI 问答（RAG 知识库）需要 Express + MySQL + 七牛云后端支持，静态托管页无法提供。\n\n请按 README 本地运行：`cd backend && npm start`，访问 http://localhost:8423 即可体验完整问答。' }) + '\n\n';
+        var FAQ = [
+          { k: ['证件照', '白底', '蓝底', '一寸', '二寸'], a: '修证件照用「极简白底证件照」模板（模板中心可搜到）：智能识别背景换标准白底/蓝底，自动裁切一寸/二寸比例，再微调曝光保证面部均匀即可。' },
+          { k: ['抠图', '抠出', '背景', '换底'], a: '智能抠图在修图页工具栏：导入照片 → 点「智能抠图」→ 自动识别人像/物体主体 → 可手动涂抹微调边缘 → 换背景或导出 PNG 透明底。' },
+          { k: ['滤镜', '调色', '胶片', '复古', '风格'], a: '灵感页的模板按「滤镜/人像/特效/拼图」分类，点开任意模板（如「胶片复古11」）一键套用；修图页也支持 canvas 实时滤镜预览。' },
+          { k: ['会员', 'vip', 'VIP', '收费', '价格'], a: '醒图会员可解锁 4K 高清导出、全部高级模板与批量修图；免费版日常修图（滤镜、抠图、拼图）完全够用。' },
+          { k: ['拼图', '九宫格', '长图'], a: '首页点「拼图」进入：选 2~9 张照片 → 选模板布局（宫格/长图/自由）→ 调整间距圆角 → 导出分享。' },
+          { k: ['闪退', '卡', '保存失败', '导出失败'], a: '导出失败一般是原图过大：先在设置里开启「导出画质优化」，或裁剪后再修；闪退可尝试清理缓存后重进。' },
+          { k: ['批量', '多张'], a: '批量修图支持一次导入最多 30 张照片套用同一套调色参数：修图页 → 批量修图 → 选图 → 统一滤镜 → 逐张微调导出。' }
+        ];
+        var text = String(body && body.message || '');
+        var hitFaq = null, bestHit = 0;
+        FAQ.forEach(function (f) {
+          var c = 0;
+          f.k.forEach(function (kw) { if (text.indexOf(kw) >= 0) c++; });
+          if (c > bestHit) { bestHit = c; hitFaq = f; }
+        });
+        var reply = hitFaq
+          ? '**静态演示模式回答**（线上托管页内置问答库）\n\n' + hitFaq.a + '\n\n> 完整 RAG 知识库问答需本地启动后端体验：`cd backend && npm start` 后访问 http://localhost:8423'
+          : '**静态演示模式**\n\n这个问题超出了线上内置问答库的范围。完整 AI 问答（RAG 知识库检索 + 七牛云大模型流式回答 + 引用来源）需本地启动后端：\n\n- `cd backend && npm start`\n- 访问 http://localhost:8423 打开首页即可体验\n\n线上我也能答这些：证件照、抠图、滤镜调色、拼图、批量修图、会员、导出失败';
+        var tip = 'data: ' + JSON.stringify({ done: true, sources: [], reply: reply }) + '\n\n';
         return Promise.resolve(new Response(tip, { headers: { 'Content-Type': 'text/event-stream; charset=utf-8' } }));
       }
       return RESP_FALSE;
